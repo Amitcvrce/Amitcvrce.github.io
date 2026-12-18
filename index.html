@@ -3,16 +3,17 @@
 <title>Amit Saha · Portfolio</title>
 <meta name="description" content="Amit Saha — product builder. Apps, AI tools, websites and generative video built after hours.">
 <style>
-:root{--bg:#000;--ink:#c9ffd8;--mute:#5fae7a;--c1:#00ff66;--c2:#00c853;--c3:#b6ff00;--c4:#7dffb0;--glass:rgba(0,20,8,.72);--line:rgba(0,255,102,.2)}
+:root{--bg:#000;--ink:#eafff0;--mute:#a8d8b8;--c1:#00ff66;--c2:#00c853;--c3:#b6ff00;--c4:#7dffb0;--glass:rgba(2,14,6,.92);--line:rgba(0,255,102,.2)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 "Cascadia Code",Consolas,ui-monospace,monospace;overflow-x:hidden}
 .mono{font-family:"Cascadia Code",Consolas,ui-monospace,monospace}
-#fx{position:fixed;inset:0;z-index:-1}
+#fx{position:fixed;inset:0;z-index:-1;opacity:.22;transition:opacity .6s}body.deep #fx{opacity:.08}
 .aurora{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 0%,rgba(0,255,102,.10),transparent 60%)}
 @keyframes drift{to{transform:translate(4%,-3%) rotate(8deg)}}
-.crt{position:fixed;inset:0;pointer-events:none;z-index:300;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.crt{position:fixed;inset:0;pointer-events:none;z-index:300;background:repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 1px,transparent 1px 4px);mix-blend-mode:multiply}
 .boot{position:fixed;inset:0;z-index:400;background:#000;color:var(--c1);padding:8vh 8vw;font-size:1.05rem;transition:opacity .8s}.boot.done{opacity:0;pointer-events:none}.boot p{margin:.3em 0;text-shadow:0 0 8px var(--c1)}
-h1,h3,.big,.stat b,.logo{text-shadow:0 0 12px rgba(0,255,102,.45)}
+h1,.logo{text-shadow:0 0 10px rgba(0,255,102,.35)}
+section:not(.hero){position:relative}section:not(.hero):before{content:"";position:absolute;inset:40px -40px 0;z-index:-1;background:radial-gradient(ellipse at center,rgba(0,0,0,.85) 40%,rgba(0,0,0,.4) 80%,transparent);pointer-events:none}
 .cursorglow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(0,255,102,.10),transparent 60%);transform:translate(-50%,-50%)}
 nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;backdrop-filter:blur(14px);background:rgba(0,0,0,.55);border-bottom:1px solid var(--line)}
 nav .logo{font-weight:800;letter-spacing:.08em}nav .logo i{color:var(--c1);font-style:normal}
@@ -296,14 +297,14 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
  if(e.target.id=='about'&&!started){started=true;tt()}io.unobserve(e.target)}),{threshold:.08});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const prog=document.getElementById('prog'),glow=document.getElementById('glow');
-addEventListener('scroll',()=>prog.style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%');
+addEventListener('scroll',()=>document.body.classList.toggle('deep',scrollY>innerHeight*.6));addEventListener('scroll',()=>prog.style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%');
 const cv=document.getElementById('fx'),cx=cv.getContext('2d');let W,H,cols,drops;const FS=16;
 const glyphs='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワ0123456789ABCDEF<>{}=+*'.split('');
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;cols=Math.ceil(W/FS);drops=Array.from({length:cols},()=>Math.random()*-H/FS)}
 rs();addEventListener('resize',rs);addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=0;
 (function draw(t){requestAnimationFrame(draw);if(t-last<50)return;last=t;cx.fillStyle='rgba(0,0,0,.08)';cx.fillRect(0,0,W,H);cx.font=FS+'px monospace';
- for(let i=0;i<cols;i++){const y=drops[i]*FS;cx.fillStyle=Math.random()<.04?'#d8ffe4':'rgba(0,255,102,.55)';cx.fillText(glyphs[Math.random()*glyphs.length|0],i*FS,y);
+ for(let i=0;i<cols;i++){const y=drops[i]*FS;cx.fillStyle=Math.random()<.03?'#9dffbf':'rgba(0,255,102,.45)';cx.fillText(glyphs[Math.random()*glyphs.length|0],i*FS,y);
  if(y>H&&Math.random()>.975)drops[i]=0;drops[i]+=still?0:1}})(0);
 // scramble headings
 const SC='アカサタナ01<>/#$%';function scramble(el){const fin=el.textContent;let f=0;const id=setInterval(()=>{el.textContent=fin.split('').map((c,k)=>k<f?c:(c==' '?' ':SC[Math.random()*SC.length|0])).join('');f+=1.5;if(f>=fin.length){el.textContent=fin;clearInterval(id)}},28)}
