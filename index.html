@@ -1,62 +1,273 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amit Saha · Side Projects</title>
+<title>Amit Saha · Builder of Side Projects</title>
+<meta name="description" content="Amit Saha — product builder. Apps, AI tools, websites and generative video built after hours.">
 <style>
-:root{--bg:#05060a;--ink:#e9f1ff;--mute:#8a97b4;--c1:#00f0ff;--c2:#b04bff;--c3:#ff3d9a}
+:root{--bg:#04050a;--ink:#eaf2ff;--mute:#8b98b8;--c1:#00f0ff;--c2:#a855ff;--c3:#ff3d9a;--c4:#39ff9f;--glass:rgba(14,18,32,.62);--line:rgba(120,160,255,.16)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",system-ui,sans-serif;overflow-x:hidden}
 .mono{font-family:"Cascadia Code",Consolas,ui-monospace,monospace}
-body:before{content:"";position:fixed;inset:0;z-index:-2;background:
-linear-gradient(rgba(0,240,255,.06) 1px,transparent 1px) 0 0/48px 48px,
-linear-gradient(90deg,rgba(0,240,255,.06) 1px,transparent 1px) 0 0/48px 48px;
-mask:radial-gradient(ellipse at 50% 20%,#000 30%,transparent 75%);animation:pan 30s linear infinite}
-body:after{content:"";position:fixed;inset:-20%;z-index:-3;background:radial-gradient(circle at 20% 10%,rgba(176,75,255,.25),transparent 40%),radial-gradient(circle at 85% 30%,rgba(0,240,255,.18),transparent 40%),radial-gradient(circle at 50% 100%,rgba(255,61,154,.15),transparent 45%)}
-@keyframes pan{to{background-position:0 48px,48px 0}}
-main{max-width:1120px;margin:auto;padding:0 22px}
-header{min-height:78vh;display:flex;flex-direction:column;justify-content:center}
-.tag{color:var(--c1);letter-spacing:.3em;font-size:.8rem;text-transform:uppercase}
-h1{font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.02;margin:.6rem 0;font-weight:800;letter-spacing:-.03em}
-h1 span{background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(0,240,255,.35))}
-.lead{max-width:640px;color:var(--mute);font-size:1.15rem}
-.cursor:after{content:"_";animation:blink 1s steps(1) infinite;color:var(--c1)}@keyframes blink{50%{opacity:0}}
-.stats{display:flex;gap:36px;margin-top:36px;flex-wrap:wrap}.stats b{display:block;font-size:2rem;color:var(--c1)}.stats small{color:var(--mute)}
-h2.sec{font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;color:var(--c1);margin:40px 0 24px;display:flex;align-items:center;gap:14px}
+#fx{position:fixed;inset:0;z-index:-1}
+.aurora{position:fixed;inset:-30%;z-index:-2;background:radial-gradient(circle at 20% 20%,rgba(168,85,255,.28),transparent 35%),radial-gradient(circle at 80% 30%,rgba(0,240,255,.2),transparent 35%),radial-gradient(circle at 50% 90%,rgba(255,61,154,.16),transparent 40%);animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,-3%) rotate(8deg)}}
+.cursorglow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(0,240,255,.12),transparent 60%);transform:translate(-50%,-50%)}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;backdrop-filter:blur(14px);background:rgba(4,5,10,.55);border-bottom:1px solid var(--line)}
+nav .logo{font-weight:800;letter-spacing:.08em}nav .logo i{color:var(--c1);font-style:normal}
+nav a{color:var(--mute);text-decoration:none;margin-left:22px;font-size:.85rem;transition:color .2s}nav a:hover{color:var(--c1)}
+.progress{position:fixed;top:0;left:0;height:2px;z-index:60;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));width:0}
+main{max-width:1160px;margin:auto;padding:0 24px}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.25fr .9fr;align-items:center;gap:40px;padding-top:70px;position:relative}
+.tag{color:var(--c1);letter-spacing:.3em;font-size:.78rem;text-transform:uppercase}
+h1{font-size:clamp(2.8rem,6.5vw,5.4rem);line-height:1;margin:.5rem 0 1rem;font-weight:800;letter-spacing:-.035em}
+.grad{background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c1));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite}
+@keyframes flow{to{background-position:300%}}
+.glitch{position:relative;display:inline-block}
+.glitch:before,.glitch:after{content:attr(data-t);position:absolute;inset:0;opacity:.7;-webkit-background-clip:initial;background:none}
+.glitch:before{color:var(--c1);animation:g1 3.5s infinite steps(1)}.glitch:after{color:var(--c3);animation:g2 3.5s infinite steps(1)}
+@keyframes g1{0%,92%,100%{clip-path:inset(100% 0 0)}93%{clip-path:inset(10% 0 60%);transform:translate(-3px)}96%{clip-path:inset(50% 0 20%);transform:translate(3px)}}
+@keyframes g2{0%,92%,100%{clip-path:inset(100% 0 0)}94%{clip-path:inset(70% 0 5%);transform:translate(3px)}97%{clip-path:inset(20% 0 55%);transform:translate(-3px)}}
+.role{font-size:1.2rem;color:var(--mute);min-height:1.8em}.role b{color:var(--ink);font-weight:600}
+.car{display:inline-block;width:2px;height:1.1em;background:var(--c1);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.bio{max-width:560px;color:var(--mute);margin:16px 0 28px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:12px 24px;border-radius:12px;text-decoration:none;font-weight:600;font-size:.95rem;color:#04050a;background:linear-gradient(90deg,var(--c1),var(--c2));box-shadow:0 0 30px -6px var(--c1);transition:transform .2s,box-shadow .2s;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 44px -4px var(--c2)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn.ghost:hover{border-color:var(--c1);color:var(--c1)}
+.avatar-wrap{position:relative;width:min(380px,78vw);aspect-ratio:1;margin:auto}
+.ring{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(0,240,255,.4);animation:spin 26s linear infinite}
+.ring.r2{inset:-22px;border:1px dotted rgba(168,85,255,.5);animation-duration:40s;animation-direction:reverse}
+.ring:after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--c1);box-shadow:0 0 18px var(--c1)}
+.ring.r2:after{background:var(--c3);box-shadow:0 0 18px var(--c3)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.avatar{position:absolute;inset:26px;border-radius:50%;background:conic-gradient(from 0deg,var(--c1),var(--c2),var(--c3),var(--c1));padding:3px;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.avatar>div{width:100%;height:100%;border-radius:50%;background:#0a0d18;display:grid;place-items:center;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.ini{font-size:5.5rem;font-weight:800;letter-spacing:-.04em}
+.chipfloat{position:absolute;padding:6px 12px;border-radius:10px;font-size:.75rem;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);animation:float 5s ease-in-out infinite}
+.cf1{top:8%;left:-8%;color:var(--c1)}.cf2{bottom:14%;right:-10%;color:var(--c3);animation-delay:-2s}.cf3{bottom:-2%;left:6%;color:var(--c4);animation-delay:-3.5s}
+.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--mute);font-size:.7rem;letter-spacing:.3em;animation:float 2.5s infinite}
+section{padding:90px 0 20px}
+h2.sec{font-size:.82rem;letter-spacing:.32em;text-transform:uppercase;color:var(--c1);margin:0 0 10px;display:flex;align-items:center;gap:14px}
 h2.sec:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--c1),transparent)}
-.grid{display:grid;gap:26px;grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
-.card{position:relative;border-radius:18px;background:rgba(15,19,32,.65);backdrop-filter:blur(12px);border:1px solid rgba(120,160,255,.15);overflow:hidden;transition:transform .35s,box-shadow .35s}
-.card:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,var(--c1),transparent 40%,var(--c3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s}
-.card:hover{transform:translateY(-6px);box-shadow:0 20px 60px -20px rgba(0,240,255,.45)}.card:hover:before{opacity:1}
-.shot{height:210px;overflow:hidden;position:relative}.shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}.card:hover .shot img{transform:scale(1.06)}
-.shot:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(5,6,10,.95))}
-.glyph{height:210px;display:grid;place-items:center;font-size:4rem;background:radial-gradient(circle,rgba(176,75,255,.35),transparent 65%)}
-.b{padding:4px 22px 22px}.n{color:var(--c3);font-size:.75rem}.b h3{margin:2px 0 6px;font-size:1.35rem}.b p{margin:0;color:var(--mute);font-size:.95rem}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.chips span{font-size:.72rem;padding:3px 10px;border-radius:6px;border:1px solid rgba(0,240,255,.35);color:var(--c1);background:rgba(0,240,255,.06)}
-.soon{border:1px dashed rgba(176,75,255,.5);border-radius:18px;padding:34px;text-align:center;color:var(--mute)}
-footer{margin:70px 0 40px;color:var(--mute);font-size:.85rem;text-align:center}
-.reveal{opacity:0;transform:translateY(30px);transition:all .8s}.reveal.on{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-</style></head><body><main>
-<header>
-<div class="tag mono">// side_projects.init()</div>
-<h1>Building things <span>after hours.</span></h1>
-<p class="lead mono cursor">Apps, AI tools, websites and videos I design and ship on my own time</p>
-<div class="stats mono"><div><b>6</b><small>shipped projects</small></div><div><b>3</b><small>mobile / TV apps</small></div><div><b>AI</b><small>coaching · voice · content</small></div></div>
-</header>
+.big{font-size:clamp(1.8rem,3.6vw,2.7rem);font-weight:800;letter-spacing:-.02em;margin:0 0 30px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{padding:24px;border-radius:16px;background:var(--glass);border:1px solid var(--line);text-align:center;transition:transform .3s}.stat:hover{transform:translateY(-4px)}
+.stat b{display:block;font-size:2.6rem;line-height:1;background:linear-gradient(var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}.stat small{color:var(--mute)}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;margin-top:34px}
+.about p{color:var(--mute);margin-top:0}
+.term{border-radius:14px;background:#070a14;border:1px solid var(--line);font-size:.85rem;overflow:hidden}
+.term .bar{padding:8px 12px;background:#0d1222;display:flex;gap:6px}.term .bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+.term pre{margin:0;padding:16px;color:var(--c4);white-space:pre-wrap;min-height:230px}
+.marquee{overflow:hidden;margin:40px 0 0;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:14px;width:max-content;animation:scroll 36s linear infinite}
+.track span{padding:9px 18px;border-radius:99px;border:1px solid var(--line);background:var(--glass);font-size:.85rem;white-space:nowrap}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.filters button{background:transparent;border:1px solid var(--line);color:var(--mute);padding:7px 16px;border-radius:99px;cursor:pointer;font:inherit;font-size:.8rem}
+.filters button.on,.filters button:hover{color:#04050a;background:var(--c1);border-color:var(--c1)}
+.grid{display:grid;gap:26px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));perspective:1200px}
+.card{position:relative;border-radius:20px;background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--line);overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .35s,opacity .8s}
+.card:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a,0deg),transparent 60%,var(--c1),var(--c3),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;z-index:4;pointer-events:none}
+.card:hover{box-shadow:0 30px 70px -25px rgba(0,240,255,.5)}.card:hover:before{opacity:1;animation:bord 3s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes bord{to{--a:360deg}}
+.shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.12),transparent 45%);opacity:0;transition:opacity .3s;z-index:3}.card:hover .shine{opacity:1}
+.shot{height:220px;overflow:hidden;position:relative}.shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .7s}.card:hover .shot img{transform:scale(1.08)}
+.shot:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(4,5,10,.96))}
+.glyph{height:220px;display:grid;place-items:center;font-size:4.5rem;background:radial-gradient(circle,rgba(168,85,255,.4),transparent 65%)}
+.status{position:absolute;top:14px;right:14px;z-index:3;font-size:.68rem;padding:4px 10px;border-radius:99px;background:rgba(4,5,10,.75);border:1px solid var(--line)}
+.status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c4);margin-right:6px;box-shadow:0 0 8px var(--c4);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.b{padding:4px 22px 22px;position:relative;z-index:2}.n{color:var(--c3);font-size:.72rem}.b h3{margin:2px 0 6px;font-size:1.35rem}.b p{margin:0;color:var(--mute);font-size:.93rem}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.chips span{font-size:.7rem;padding:3px 10px;border-radius:6px;border:1px solid rgba(0,240,255,.35);color:var(--c1);background:rgba(0,240,255,.06)}
+.more{margin-top:16px;font-size:.8rem;color:var(--c1);display:flex;align-items:center;gap:8px}.more:after{content:"→";transition:transform .25s}.card:hover .more:after{transform:translateX(6px)}
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,3,8,.75);backdrop-filter:blur(10px)}
+.modal.open{display:flex;animation:fade .3s}@keyframes fade{from{opacity:0}}
+.sheet{width:min(920px,100%);max-height:90vh;overflow:auto;border-radius:22px;background:#0a0e1c;border:1px solid var(--line);box-shadow:0 0 80px -20px var(--c2);animation:pop .45s cubic-bezier(.2,1.2,.3,1)}
+@keyframes pop{from{transform:translateY(40px) scale(.94);opacity:0}}
+.hd{position:relative;height:240px;overflow:hidden}.hd img{width:100%;height:100%;object-fit:cover;object-position:top}
+.hd:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,#0a0e1c)}.hd .glyph{height:100%}
+.x{position:absolute;top:14px;right:14px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(4,5,10,.7);color:var(--ink);font-size:1.1rem;cursor:pointer;transition:transform .3s}.x:hover{transform:rotate(90deg);border-color:var(--c3)}
+.sb{padding:0 34px 34px;margin-top:-40px;position:relative;z-index:2}
+.sb h3{font-size:2.1rem;margin:0}.sb .tl{color:var(--c1);margin:0 0 20px}
+.blocks{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.blk{padding:18px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);opacity:0;transform:translateY(14px);animation:up .5s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.blk h4{margin:0 0 8px;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase}
+.blk.p h4{color:var(--c3)}.blk.s h4{color:var(--c4)}.blk.u h4{color:var(--c1)}.blk.r h4{color:var(--c2)}
+.blk p,.blk li{color:#c5cfe6;font-size:.93rem;margin:0}.blk ul{margin:0;padding-left:18px}.blk.wide{grid-column:1/-1}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.tl2{position:relative;margin-left:10px;border-left:1px solid var(--line);padding-left:30px}
+.ev{position:relative;margin-bottom:30px}.ev:before{content:"";position:absolute;left:-36px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--c1);box-shadow:0 0 14px var(--c1);animation:pulse 2s infinite}
+.ev b{display:block}.ev small{color:var(--c3)}.ev p{margin:4px 0 0;color:var(--mute)}
+.soon{border:1px dashed rgba(168,85,255,.5);border-radius:20px;padding:40px;text-align:center;color:var(--mute);position:relative;overflow:hidden}
+.soon:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(168,85,255,.14),transparent);animation:sweep 3s infinite}@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.contact{text-align:center;padding:60px 20px;border-radius:24px;background:var(--glass);border:1px solid var(--line)}
+footer{margin:60px 0 40px;color:var(--mute);font-size:.8rem;text-align:center}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s}.reveal.on{opacity:1;transform:none}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:110px}.about,.blocks{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}nav a{display:none}.sb{padding:0 20px 24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<div class="progress" id="prog"></div><canvas id="fx"></canvas><div class="aurora"></div><div class="cursorglow" id="glow"></div>
+<nav><div class="logo mono">AMIT<i>.</i>SAHA</div><div class="mono"><a href="#about">about</a><a href="#projects">projects</a><a href="#journey">journey</a><a href="#work">work</a><a href="#contact">contact</a></div></nav>
+<main>
+<section class="hero">
+ <div>
+  <div class="tag mono">// hello_world.init()</div>
+  <h1>I'm <span class="glitch grad" data-t="Amit Saha">Amit Saha</span>.</h1>
+  <div class="role mono">I build <b id="typed"></b><span class="car"></span></div>
+  <p class="bio">A product thinker who ships. After hours, I turn real problems (overthinking, fitness, community, schools, family) into working apps, websites, AI tools and generated videos. I take each one end to end, from PRD to release.</p>
+  <div class="btns"><a class="btn" href="#projects">Explore projects</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+ </div>
+ <div class="avatar-wrap">
+  <div class="ring r2"></div><div class="ring"></div>
+  <div class="avatar"><div><img src="img/photo.jpg" alt="Amit Saha" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ini grad',textContent:'AS'}))"></div></div>
+  <div class="chipfloat cf1 mono">&lt;ProductBuilder/&gt;</div><div class="chipfloat cf2 mono">AI · Mobile · Web</div><div class="chipfloat cf3 mono">● shipping</div>
+ </div>
+ <div class="scroll mono">SCROLL ↓</div>
+</section>
 
-<h2 class="sec mono">Side Projects</h2>
-<div class="grid">
-<article class="card reveal"><div class="shot"><img src="img/polymath.png" alt="Polymath app"></div><div class="b"><div class="n mono">01 · ANDROID APP</div><h3>Polymath</h3><p><em>Master many. Overthink none.</em> A habit and growth app for multi-skilled people, with an AI coach, focus timer, journal and progress insights.</p><div class="chips mono"><span>React Native</span><span>Expo</span><span>Supabase</span><span>Groq LLM</span></div></div></article>
-<article class="card reveal"><div class="shot"><img src="img/polymath-video.png" alt="Polymath poster"></div><div class="b"><div class="n mono">02 · GENERATIVE VIDEO</div><h3>Polymath Promo Engine</h3><p>Explainer and story videos generated in code, with AI voice-over in English and Bengali.</p><div class="chips mono"><span>Remotion</span><span>React</span><span>ElevenLabs</span></div></div></article>
-<article class="card reveal"><div class="shot"><img src="img/atlas.png" alt="Atlas fitness app"></div><div class="b"><div class="n mono">03 · FITNESS APP</div><h3>Atlas</h3><p>A gym tracker with a live logger, rest timer, 61-exercise library, PRs, progressive-overload hints and multi-user sync.</p><div class="chips mono"><span>React Native</span><span>TypeScript</span><span>Supabase</span></div></div></article>
-<article class="card reveal"><div class="shot"><img src="img/aaranya.png" alt="Aaranya TV theme"></div><div class="b"><div class="n mono">04 · ANDROID TV</div><h3>Aaranya TV</h3><p>A personalised TV launcher and a "Baba's Note" app for my daughter, with AI-generated themes, tiles and screensavers.</p><div class="chips mono"><span>Android TV</span><span>Leanback</span><span>Python</span></div></div></article>
-<article class="card reveal"><div class="shot"><img src="img/vba.png" alt="VBA website"></div><div class="b"><div class="n mono">05 · COMMUNITY WEB</div><h3>Varthur Bengali Association</h3><p>A community site with events, Durga Puja coverage, sponsors, a CMS and an internet radio.</p><div class="chips mono"><span>Astro</span><span>Netlify CMS</span><span>Design system</span></div></div></article>
-<article class="card reveal"><div class="glyph">🎓</div><div class="b"><div class="n mono">06 · CONSULTING WEB</div><h3>Techceler & EDUmitra</h3><p>A consultancy website with a blog, plus EDUmitra, a 40-pillar school-improvement framework that produces board reports.</p><div class="chips mono"><span>Eleventy</span><span>Netlify</span><span>Data reports</span></div></div></article>
-</div>
+<section id="about" class="reveal">
+ <h2 class="sec mono">About</h2>
+ <div class="big">Idea → PRD → design → code → launch.</div>
+ <div class="stats mono">
+  <div class="stat"><b data-c="6">0</b><small>side projects</small></div>
+  <div class="stat"><b data-c="3">0</b><small>mobile & TV apps</small></div>
+  <div class="stat"><b data-c="2">0</b><small>live websites</small></div>
+  <div class="stat"><b data-c="2">0</b><small>languages voiced by AI</small></div>
+ </div>
+ <div class="about">
+  <div><p>I work where product, design and technology meet. Every project here started from a real problem that I, or people around me, faced. For each one I wrote the problem statement and requirements, designed the experience, built it with modern tools and AI pair-programming, and shipped it to real users.</p><p>I care about calm, beautiful interfaces, privacy by design, and making AI useful and affordable, not just a buzzword.</p></div>
+  <div class="term mono"><div class="bar"><i></i><i></i><i></i></div><pre id="term"></pre></div>
+ </div>
+ <div class="marquee"><div class="track mono" id="track"></div></div>
+</section>
 
-<h2 class="sec mono">Professional Work</h2>
-<div class="soon mono reveal">[ loading… coming soon ]</div>
+<section id="projects" class="reveal">
+ <h2 class="sec mono">Side Projects</h2>
+ <div class="big">Things I've built. <span class="grad">Click to dive in.</span></div>
+ <div class="filters mono" id="filters"><button class="on" data-f="all">All</button><button data-f="app">Apps</button><button data-f="web">Web</button><button data-f="ai">AI</button></div>
+ <div class="grid" id="grid"></div>
+</section>
 
-<footer class="mono">© 2026 Amit Saha · Source code available on request</footer>
+<section id="journey" class="reveal">
+ <h2 class="sec mono">Build Log</h2>
+ <div class="big">The journey so far.</div>
+ <div class="tl2">
+  <div class="ev"><small class="mono">2026 · Q4</small><b>Polymath + AI Promo Engine</b><p>A habit app with an AI coach, plus programmatic videos in English and Bengali.</p></div>
+  <div class="ev"><small class="mono">2026 · Q4</small><b>Aaranya TV</b><p>A custom Android TV world for my daughter.</p></div>
+  <div class="ev"><small class="mono">2026 · Q3</small><b>Atlas fitness app</b><p>A full-stack gym tracker with multi-user sync.</p></div>
+  <div class="ev"><small class="mono">2026 · Q3</small><b>VBA website + Radio</b><p>A community site that non-technical volunteers run through a CMS.</p></div>
+  <div class="ev"><small class="mono">2026 · H1</small><b>Techceler & EDUmitra</b><p>A consultancy website and a school-improvement framework.</p></div>
+ </div>
+</section>
+
+<section id="work" class="reveal">
+ <h2 class="sec mono">Professional Work</h2>
+ <div class="soon mono">[ compiling… professional case studies coming soon ]</div>
+</section>
+
+<section id="contact" class="reveal">
+ <div class="contact">
+  <h2 class="sec mono" style="justify-content:center">Contact</h2>
+  <div class="big">Let's build something.</div>
+  <div class="btns" style="justify-content:center"><a class="btn" href="https://github.com/Amitcvrce" target="_blank" rel="noopener">GitHub ↗</a><a class="btn ghost" href="#" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+ </div>
+</section>
+<footer class="mono">© 2026 Amit Saha · designed & built by me · source code available on request</footer>
 </main>
-<script>const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')),{threshold:.15});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));</script>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+
+<script>
+const P=[
+{id:"polymath",n:"01 · ANDROID APP",f:["app","ai"],t:"Polymath",tl:"Master many. Overthink none.",img:"img/polymath.png",st:"Built · APK ready",
+d:"A habit and growth app for multi-skilled people, with an AI coach, focus timer, journal and insights.",stack:["React Native","Expo","TypeScript","Supabase","Groq LLM","Edge Functions"],
+p:"Curious, multi-talented people want to grow in many directions, but they drown in choices: too many paths, overthinking, all-or-nothing streak guilt, invisible progress, and AI coaches that are expensive or harvest their data.",
+s:"A calm personal coach. You create your own habits, the Today screen shows only what's due, a focus timer keeps you on task, and an 'I'm overthinking' AI reset turns a brain-dump into one action you can do in under 10 minutes.",
+u:["Every habit has a 'tiny version' for low-energy days, and progress follows 'never miss twice' rather than fragile streaks","A free AI coach on Groq, with an offline fallback, so it costs almost nothing to run","Private by design: row-level security, data export, account deletion, no ads"],
+fe:["Today, Plan, Insights (week/month/year)","AI Coach, Journal with insights, Focus timer","Learn library, Ideas, Spoken-English practice","Works on-device or synced"],
+r:"Solo: wrote the PRD, TRD and growth plan, designed the UI, built the app and backend, and made the launch videos.",
+links:[["GitHub","https://github.com/Amitcvrce/polymath"],["Download APK","https://github.com/Amitcvrce/polymath/releases/tag/v1.0"]]},
+{id:"video",n:"02 · GENERATIVE VIDEO",f:["ai"],t:"Polymath Promo Engine",tl:"Videos written as code.",img:"img/polymath-video.png",st:"5 videos rendered",
+d:"Explainer and story videos generated in code, with AI voice-over in English and Bengali.",stack:["Remotion","React","TypeScript","ElevenLabs","Node scripts"],
+p:"Launching an app needs a steady stream of promo videos in several languages. Agencies are costly, and editing by hand is slow and hard to repeat.",
+s:"A video pipeline in React. Scenes, captions and timing live in code and JSON scripts, ElevenLabs generates the voice-over, and Remotion renders MP4s automatically.",
+u:["Change a line of script and a new localised video comes out","Bengali and English from the same scenes","Consistent brand animation every time"],
+fe:["How-to-use explainer","'Riya' story in English and Bengali","Reusable scene kit"],
+r:"Solo: script, storyboard, animation code and voice direction.",
+links:[["GitHub","https://github.com/Amitcvrce/polymath-video"],["Watch videos","https://github.com/Amitcvrce/polymath-video/releases/tag/videos-v1"]]},
+{id:"atlas",n:"03 · FITNESS APP",f:["app"],t:"Atlas",tl:"Train. Track. Transform.",img:"img/atlas.png",st:"Built · multi-user",
+d:"A gym tracker with a live logger, rest timer, 61-exercise library, PRs and progressive-overload hints.",stack:["React Native","Expo","TypeScript","Supabase","Postgres RLS"],
+p:"Gym apps are either cluttered and paywalled, or too simple to show real progress. Friends who train together can't each keep their own data in one shared app.",
+s:"A dark, minimal tracker with a real backend. Each friend gets their own synced account, a live workout logger and deep per-exercise analytics.",
+u:["A smart 'what should I train' pick based on your most-rested muscle group","A progressive-overload hint on every exercise","Demo mode that works offline with 10 weeks of sample data"],
+fe:["Live logger with rest timer and warm-up sets","61 exercises with photos and YouTube cues","Routines, history heatmap, personal records (estimated 1RM)","Weekly volume, muscle balance, recovery"],
+r:"Solo: product, UX, schema design, app and backend.",
+links:[["GitHub","https://github.com/Amitcvrce/atlas"]]},
+{id:"aaranya",n:"04 · ANDROID TV",f:["app","ai"],t:"Aaranya TV",tl:"A TV built for one little girl.",img:"img/aaranya.png",st:"Running at home",
+d:"A personalised TV launcher and a 'Baba's Note' app for my daughter, with AI-generated themes and screensavers.",stack:["Android TV","Kotlin","Leanback","Python","Pillow","ADB"],
+p:"Stock TV home screens push endless content and ads at kids. A child should see what's meaningful to her: her hobbies, her photos and her parents' values.",
+s:"A custom Leanback launcher showing only approved apps as big friendly tiles, plus Baba's Note, which puts a father's life lessons on the TV in a beautiful font.",
+u:["Built around one child: her dance, swimming, karate and cycling","Python generates themed tiles, wallpapers and screensavers","Updates in one click over ADB"],
+fe:["Kid-safe launcher","Baba's Note values app","Generated theme pack"],
+r:"Solo: concept, Android build and design.",
+links:[["GitHub","https://github.com/Amitcvrce/aaranya-tv"]]},
+{id:"vba",n:"05 · COMMUNITY WEB",f:["web"],t:"Varthur Bengali Association",tl:"A community, online and on air.",img:"img/vba.png",st:"Live",
+d:"A community site with events, Durga Puja coverage, sponsors, a CMS and an internet radio.",stack:["Astro","Netlify","Decap CMS","Design system"],
+p:"The old website didn't work and looked like every generic template. Volunteers couldn't update it without a developer, and the community had no digital home outside puja season.",
+s:"A warm, story-driven site with Bengali script used as visual texture. Non-technical committee members manage events, photos and the radio playlist through a no-code CMS.",
+u:["VBA Radio as the flagship feature, keeping people coming back all year","Real photography only, never stock","WCAG AA, with readability tuned for elders"],
+fe:["Events and Durga Puja hub with countdown","Gallery, membership, sponsors","CMS at /admin","VBA Radio"],
+r:"Product, design direction and build.",
+links:[["Live site","https://varthurbengaliassociation.in"],["GitHub","https://github.com/Amitcvrce/vba-website"]]},
+{id:"techceler",n:"06 · EDTECH · WEB",f:["web","ai"],t:"Techceler & EDUmitra",tl:"Helping schools see themselves clearly.",img:"",g:"🎓",st:"Live",
+d:"A consultancy website with a blog, plus EDUmitra, a 40-pillar school-improvement framework that produces board reports.",stack:["Eleventy","Netlify CMS","HTML/CSS","Data reports","AI-assisted analysis"],
+p:"School owners and principals have no structured view of how the institution is really doing beyond exam results. They only find problems when a crisis hits.",
+s:"EDUmitra scores a school across 10 domains and 40 pillars, generates board-ready reports, and maps each gap to a micro-app or vendor recommendation.",
+u:["A structured 40-pillar framework instead of gut feel","Board reports a school can act on","Each micro-app is honestly rated: build now, phase 2, use a vendor, or defer"],
+fe:["Consultancy website with a blog","School board report generator","Micro-app use-case catalogue and voting deck","PRD v3.0 and pitch deck"],
+r:"Co-founder: product strategy, framework design, website and reports.",
+links:[["Live site","https://techceler.in"],["GitHub","https://github.com/Amitcvrce/techceler-website"]]}
+];
+const grid=document.getElementById('grid');
+grid.innerHTML=P.map(x=>`<article class="card" tabindex="0" data-id="${x.id}" data-f="${x.f.join(' ')}"><div class="shine"></div><span class="status mono">${x.st}</span>${x.img?`<div class="shot"><img src="${x.img}" alt="${x.t}" loading="lazy"></div>`:`<div class="glyph">${x.g}</div>`}<div class="b"><div class="n mono">${x.n}</div><h3>${x.t}</h3><p>${x.d}</p><div class="chips mono">${x.stack.slice(0,4).map(s=>`<span>${s}</span>`).join('')}</div><div class="more mono">View case study</div></div></article>`).join('');
+const modal=document.getElementById('modal'),sheet=document.getElementById('sheet');
+function openP(id){const x=P.find(p=>p.id==id);let i=0;const dl=()=>`style="animation-delay:${(i++)*.08}s"`;
+sheet.innerHTML=`<div class="hd">${x.img?`<img src="${x.img}" alt="">`:`<div class="glyph">${x.g}</div>`}<button class="x" aria-label="Close">✕</button></div><div class="sb"><div class="n mono">${x.n}</div><h3>${x.t}</h3><p class="tl mono">${x.tl}</p>
+<div class="blocks"><div class="blk p" ${dl()}><h4 class="mono">⚠ Problem</h4><p>${x.p}</p></div><div class="blk s" ${dl()}><h4 class="mono">✦ Solution</h4><p>${x.s}</p></div>
+<div class="blk u" ${dl()}><h4 class="mono">★ USP</h4><ul>${x.u.map(v=>`<li>${v}</li>`).join('')}</ul></div><div class="blk r" ${dl()}><h4 class="mono">◆ Key features</h4><ul>${x.fe.map(v=>`<li>${v}</li>`).join('')}</ul></div>
+<div class="blk wide" ${dl()}><h4 class="mono" style="color:var(--c1)">⚙ Tech stack</h4><div class="chips mono">${x.stack.map(s=>`<span>${s}</span>`).join('')}</div></div>
+<div class="blk wide" ${dl()}><h4 class="mono" style="color:var(--c4)">👤 My role</h4><p>${x.r}</p></div></div>
+<div class="links">${x.links.map((l,k)=>`<a class="btn ${k?'ghost':''}" href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div></div>`;
+modal.classList.add('open');document.body.style.overflow='hidden';sheet.scrollTop=0;sheet.querySelector('.x').onclick=closeP;}
+function closeP(){modal.classList.remove('open');document.body.style.overflow='';}
+modal.onclick=e=>{if(e.target==modal)closeP()};addEventListener('keydown',e=>e.key=='Escape'&&closeP());
+document.querySelectorAll('.card').forEach(c=>{c.onclick=()=>openP(c.dataset.id);c.onkeydown=e=>e.key=='Enter'&&openP(c.dataset.id);
+ c.onmousemove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform=`rotateY(${(x-.5)*10}deg) rotateX(${(.5-y)*10}deg) translateY(-6px)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')};
+ c.onmouseleave=()=>c.style.transform='';});
+document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#filters button').forEach(o=>o.classList.remove('on'));b.classList.add('on');
+ document.querySelectorAll('.card').forEach(c=>{c.style.display=(b.dataset.f=='all'||c.dataset.f.includes(b.dataset.f))?'':'none'})});
+const roles=["Android apps.","AI coaches.","community websites.","generative videos.","products, end to end."];let ri=0,ci=0,del=false;const ty=document.getElementById('typed');
+(function tick(){const w=roles[ri];ty.textContent=w.slice(0,ci);if(!del&&ci<w.length)ci++;else if(del&&ci>0)ci--;else if(!del){del=true;return setTimeout(tick,1500)}else{del=false;ri=(ri+1)%roles.length}setTimeout(tick,del?40:85)})();
+const lines=["$ whoami","amit_saha — product builder","$ cat stack.txt","React Native · Expo · TypeScript","Supabase · Postgres · Edge Functions","Astro · Eleventy · Netlify","Kotlin · Android TV · Python","Remotion · ElevenLabs · Groq LLM","$ status","● shipping side projects after hours_"];
+const term=document.getElementById('term');let li=0,lc=0,started=false;function tt(){if(li>=lines.length)return;const l=lines[li];if(lc<=l.length){term.textContent=lines.slice(0,li).join('\n')+(li?'\n':'')+l.slice(0,lc);lc++;setTimeout(tt,l.startsWith('$')?60:18)}else{li++;lc=0;setTimeout(tt,250)}}
+const sk=["Product Management","PRD / TRD writing","UX & UI design","React Native","Expo","TypeScript","Supabase","PostgreSQL","Kotlin","Android TV","Astro","Eleventy","Netlify","Remotion","ElevenLabs","Groq / LLMs","Prompt engineering","Growth & marketing","Python","Git & GitHub"];
+document.getElementById('track').innerHTML=[...sk,...sk].map(s=>`<span>${s}</span>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('on');
+ e.target.querySelectorAll('[data-c]').forEach(el=>{const t=+el.dataset.c;let v=0;const s=setInterval(()=>{el.textContent=++v;if(v>=t)clearInterval(s)},140)});
+ if(e.target.id=='about'&&!started){started=true;tt()}io.unobserve(e.target)}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const prog=document.getElementById('prog'),glow=document.getElementById('glow');
+addEventListener('scroll',()=>prog.style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%');
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let W,H,pts=[],m={x:-999,y:-999};
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;pts=Array.from({length:Math.min(90,W/14|0)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))}
+rs();addEventListener('resize',rs);addEventListener('mousemove',e=>{m.x=e.clientX;m.y=e.clientY;glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function draw(){cx.clearRect(0,0,W,H);for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+ const dm=Math.hypot(p.x-m.x,p.y-m.y);if(dm<140&&dm>0){p.x+=(p.x-m.x)/dm;p.y+=(p.y-m.y)/dm}
+ cx.fillStyle='rgba(0,240,255,.7)';cx.fillRect(p.x,p.y,1.6,1.6)}
+ for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){cx.strokeStyle=`rgba(168,85,255,${.18*(1-d/120)})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+ if(!still)requestAnimationFrame(draw)})();
+</script>
 </body></html>
