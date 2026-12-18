@@ -7,7 +7,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 "Cascadia Code",Consolas,ui-monospace,monospace;overflow-x:hidden}
 .mono{font-family:"Cascadia Code",Consolas,ui-monospace,monospace}
-#fx{position:fixed;inset:0;z-index:-1;opacity:.22;transition:opacity .6s}body.deep #fx{opacity:.08}
+#fx{position:fixed;inset:0;z-index:-1;opacity:.5;transition:opacity .6s}body.deep #fx{opacity:.3}
 .aurora{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 0%,rgba(0,255,102,.10),transparent 60%)}
 @keyframes drift{to{transform:translate(4%,-3%) rotate(8deg)}}
 .crt{position:fixed;inset:0;pointer-events:none;z-index:300;background:repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 1px,transparent 1px 4px);mix-blend-mode:multiply}
@@ -121,7 +121,7 @@ footer{margin:60px 0 40px;color:var(--mute);font-size:.8rem;text-align:center}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style></head><body>
 <div class="boot" id="boot"></div><div class="crt"></div><div class="progress" id="prog"></div><canvas id="fx"></canvas><div class="aurora"></div><div class="cursorglow" id="glow"></div>
-<nav><div class="logo mono">AMIT<i>.</i>SAHA</div><div class="mono"><a href="#about">./about</a><a href="#work">./professional</a><a href="#projects">./side_projects</a><a href="#personal">./personal</a><a href="#journey">./log</a><a href="#contact">./contact</a></div></nav>
+<nav><div class="logo mono">AMIT<i>.</i>SAHA</div><div class="mono"><a href="#about">./about</a><a href="#work">./professional</a><a href="#projects">./side_projects</a><a href="#journey">./log</a><a href="#contact">./contact</a></div></nav>
 <main>
 <section class="hero">
  <div>
@@ -157,7 +157,7 @@ footer{margin:60px 0 40px;color:var(--mute);font-size:.8rem;text-align:center}
 
 <section id="work" class="reveal">
  <h2 class="sec mono">01 // Professional</h2>
- <div class="soon mono">> access_level: classified … professional case studies loading soon<span class="car"></span></div>
+ <div class="soon mono">> professional portfolio: under construction · coming soon<span class="car"></span></div>
 </section>
 
 <section id="projects" class="reveal">
@@ -167,16 +167,7 @@ footer{margin:60px 0 40px;color:var(--mute);font-size:.8rem;text-align:center}
  <div class="grid" id="grid"></div>
 </section>
 
-<section id="personal" class="reveal">
- <h2 class="sec mono">03 // Personal & Hobby</h2>
- <div class="big">Built for family, community and fun.</div>
- <div class="grid" id="grid2"></div>
- <div class="hob">
-  <div class="hb"><b>♪ Music & DJing</b><p>Producing songs and mixing sets. Coming soon.</p></div>
-  <div class="hb"><b>◉ Photography & Film</b><p>Shooting and editing stories. Coming soon.</p></div>
-  <div class="hb"><b>✎ Learning</b><p>Strategy, marketing and cloud certificates. Coming soon.</p></div>
- </div>
-</section>
+
 
 <section id="journey" class="reveal">
  <h2 class="sec mono">Build Log</h2>
@@ -231,7 +222,7 @@ u:["A smart 'what should I train' pick based on your most-rested muscle group","
 fe:["Live logger with rest timer and warm-up sets","61 exercises with photos and YouTube cues","Routines, history heatmap, personal records (estimated 1RM)","Weekly volume, muscle balance, recovery"],
 r:"Solo: product, UX, schema design, app and backend.",
 links:[["GitHub","https://github.com/Amitcvrce/atlas"]]},
-{id:"aaranya",cat:"personal",n:"P1 · ANDROID TV",f:["app","ai"],t:"Aaranya TV",tl:"A TV built for one little girl.",k:"aaranya",st:"Running at home",
+{id:"aaranya",n:"04 · ANDROID TV",f:["app","ai"],t:"Aaranya TV",tl:"A TV built for one little girl.",k:"aaranya",st:"Running at home",
 d:"A personalised TV launcher and a 'Baba's Note' app for my daughter, with AI-generated themes and screensavers.",stack:["Android TV","Kotlin","Leanback","Python","Pillow","ADB"],
 p:"Stock TV home screens push endless content and ads at kids. A child should see what's meaningful to her: her hobbies, her photos and her parents' values.",
 s:"A custom Leanback launcher showing only approved apps as big friendly tiles, plus Baba's Note, which puts a father's life lessons on the TV in a beautiful font.",
@@ -239,7 +230,7 @@ u:["Built around one child: her dance, swimming, karate and cycling","Python gen
 fe:["Kid-safe launcher","Baba's Note values app","Generated theme pack"],
 r:"Solo: concept, Android build and design.",
 links:[["GitHub","https://github.com/Amitcvrce/aaranya-tv"]]},
-{id:"vba",cat:"personal",n:"P2 · COMMUNITY WEB",f:["web"],t:"Varthur Bengali Association",tl:"A community, online and on air.",k:"vba",st:"Live",
+{id:"vba",n:"05 · COMMUNITY WEB",f:["web"],t:"Varthur Bengali Association",tl:"A community, online and on air.",k:"vba",st:"Live",
 d:"A community site with events, Durga Puja coverage, sponsors, a CMS and an internet radio.",stack:["Astro","Netlify","Decap CMS","Design system"],
 p:"The old website didn't work and looked like every generic template. Volunteers couldn't update it without a developer, and the community had no digital home outside puja season.",
 s:"A warm, story-driven site with Bengali script used as visual texture. Non-technical committee members manage events, photos and the radio playlist through a no-code CMS.",
@@ -247,7 +238,7 @@ u:["VBA Radio as the flagship feature, keeping people coming back all year","Rea
 fe:["Events and Durga Puja hub with countdown","Gallery, membership, sponsors","CMS at /admin","VBA Radio"],
 r:"Product, design direction and build.",
 links:[["Live site","https://varthurbengaliassociation.in"],["GitHub","https://github.com/Amitcvrce/vba-website"]]},
-{id:"techceler",n:"04 · CONSULTING WEB",f:["web"],t:"Techceler",tl:"CIO-as-a-service for India's MSMEs.",k:"techceler",st:"Live",
+{id:"techceler",n:"06 · CONSULTING WEB",f:["web"],t:"Techceler",tl:"CIO-as-a-service for India's MSMEs.",k:"techceler",st:"Live",
 d:"A website for a technology consultancy that brings enterprise-grade IT strategy to small and mid-sized businesses.",stack:["Eleventy","Nunjucks","Netlify","Decap CMS","Design system"],
 p:"India has more than 60 million MSMEs, and fewer than 5% have a technology strategy. Owners rarely understand what a fractional CIO does, and generic consultancy sites don't explain it.",
 s:"A bold, dark, data-led website that explains the offer in owners' language, with sector pages, a services breakdown, an insights blog editors can update through a CMS, and a clear 'Talk to us' path.",
@@ -255,7 +246,7 @@ u:["Leads with the business case, using real MSME numbers","A blog that non-tech
 fe:["Home, Services, Sectors, About","Insights blog with CMS","Subscribe and contact flows","SEO: sitemap and robots"],
 r:"Designed and built the website, the design system and the blog workflow.",
 links:[["Live site","https://techceler.in"],["GitHub","https://github.com/Amitcvrce/techceler-website"]]},
-{id:"edumitra",n:"05 · EDTECH FRAMEWORK",f:["web","ai"],t:"EDUmitra",tl:"A maturity model for India's schools.",k:"edumitra",st:"Live",
+{id:"edumitra",n:"07 · EDTECH FRAMEWORK",f:["web","ai"],t:"EDUmitra",tl:"A maturity model for India's schools.",k:"edumitra",st:"Live",
 d:"A structured assessment of a school's digital readiness across 10 domains and 40+ pillars, delivered as a board-ready report.",stack:["Framework design","Data reports","HTML/CSS","AI-assisted analysis","Excel modelling"],
 p:"School owners and principals have no structured view of how well technology supports their institution beyond exam results. They only find problems when a crisis hits.",
 s:"EDUmitra scores a school across 10 domains (academics, admissions, finance, HR, communication, infrastructure, security and more) and 40+ pillars, then turns the gaps into a clear, prioritised board report.",
@@ -267,7 +258,7 @@ links:[["Live page","https://techceler.in/edumitra.html"],["GitHub","https://git
 const N={"polymath": 8, "video": 5, "atlas": 8, "aaranya": 7, "vba": 7, "techceler": 4, "edumitra": 4};P.forEach(x=>{x.imgs=Array.from({length:N[x.k]},(_,i)=>`img/${x.k}/${i+1}.jpg`);x.img=x.imgs[0]});
 const grid=document.getElementById('grid');
 const card=x=>`<article class="card" tabindex="0" data-id="${x.id}" data-f="${x.f.join(' ')}"><div class="shine"></div><span class="status mono">${x.st}</span>${`<div class="shot"><img src="${x.img}" alt="${x.t}" loading="lazy"></div>`}<div class="b"><div class="n mono">${x.n}</div><h3>${x.t}</h3><p>${x.d}</p><div class="chips mono">${x.stack.slice(0,4).map(s=>`<span>${s}</span>`).join('')}</div><div class="more mono">View case study</div></div></article>`;
-grid.innerHTML=P.filter(x=>!x.cat).map(card).join('');document.getElementById('grid2').innerHTML=P.filter(x=>x.cat).map(card).join('');
+grid.innerHTML=P.map(card).join('');
 const modal=document.getElementById('modal'),sheet=document.getElementById('sheet');
 function openP(id){const x=P.find(p=>p.id==id);let i=0;const dl=()=>`style="animation-delay:${(i++)*.08}s"`;
 sheet.innerHTML=`<div class="hd"><img src="${x.img}" alt=""><button class="x" aria-label="Close">✕</button></div><div class="sb"><div class="n mono">${x.n}</div><h3>${x.t}</h3><p class="tl mono">${x.tl}</p>
