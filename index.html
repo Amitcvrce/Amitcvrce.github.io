@@ -97,6 +97,13 @@ h2.sec:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(-
 .blk.p h4{color:var(--c3)}.blk.s h4{color:var(--c4)}.blk.u h4{color:var(--c1)}.blk.r h4{color:var(--c2)}
 .blk p,.blk li{color:#c5cfe6;font-size:.93rem;margin:0}.blk ul{margin:0;padding-left:18px}.blk.wide{grid-column:1/-1}
 .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.gal{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;margin-bottom:18px;scroll-snap-type:x mandatory}
+.gal img{height:230px;border-radius:12px;border:1px solid var(--line);cursor:zoom-in;scroll-snap-align:start;transition:transform .3s,border-color .3s;flex:none;opacity:0;animation:up .5s forwards}
+.gal img:hover{transform:translateY(-4px);border-color:var(--c1)}
+.gal::-webkit-scrollbar{height:6px}.gal::-webkit-scrollbar-thumb{background:var(--c2);border-radius:9px}
+.zoom{position:fixed;inset:0;z-index:200;display:none;place-items:center;background:rgba(0,0,0,.92);cursor:zoom-out}.zoom.open{display:grid;animation:fade .25s}
+.zoom img{max-width:94vw;max-height:92vh;border-radius:12px;box-shadow:0 0 80px -10px var(--c1)}
+.gal img:nth-child(2){animation-delay:.05s}.gal img:nth-child(3){animation-delay:.1s}.gal img:nth-child(4){animation-delay:.15s}.gal img:nth-child(n+5){animation-delay:.2s}
 .tl2{position:relative;margin-left:10px;border-left:1px solid var(--line);padding-left:30px}
 .ev{position:relative;margin-bottom:30px}.ev:before{content:"";position:absolute;left:-36px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--c1);box-shadow:0 0 14px var(--c1);animation:pulse 2s infinite}
 .ev b{display:block}.ev small{color:var(--c3)}.ev p{margin:4px 0 0;color:var(--mute)}
@@ -131,7 +138,7 @@ footer{margin:60px 0 40px;color:var(--mute);font-size:.8rem;text-align:center}
  <h2 class="sec mono">About</h2>
  <div class="big">Idea → PRD → design → code → launch.</div>
  <div class="stats mono">
-  <div class="stat"><b data-c="6">0</b><small>side projects</small></div>
+  <div class="stat"><b data-c="7">0</b><small>side projects</small></div>
   <div class="stat"><b data-c="3">0</b><small>mobile & TV apps</small></div>
   <div class="stat"><b data-c="2">0</b><small>live websites</small></div>
   <div class="stat"><b data-c="2">0</b><small>languages voiced by AI</small></div>
@@ -158,7 +165,7 @@ footer{margin:60px 0 40px;color:var(--mute);font-size:.8rem;text-align:center}
   <div class="ev"><small class="mono">2026 · Q4</small><b>Aaranya TV</b><p>A custom Android TV world for my daughter.</p></div>
   <div class="ev"><small class="mono">2026 · Q3</small><b>Atlas fitness app</b><p>A full-stack gym tracker with multi-user sync.</p></div>
   <div class="ev"><small class="mono">2026 · Q3</small><b>VBA website + Radio</b><p>A community site that non-technical volunteers run through a CMS.</p></div>
-  <div class="ev"><small class="mono">2026 · H1</small><b>Techceler & EDUmitra</b><p>A consultancy website and a school-improvement framework.</p></div>
+  <div class="ev"><small class="mono">2026 · H1</small><b>Techceler website & EDUmitra</b><p>A consultancy website and a school digital-maturity framework.</p></div>
  </div>
 </section>
 
@@ -177,11 +184,12 @@ footer{margin:60px 0 40px;color:var(--mute);font-size:.8rem;text-align:center}
 <footer class="mono">© 2026 Amit Saha · designed & built by me · source code available on request</footer>
 </main>
 
+<div class="zoom" id="zoom" onclick="this.classList.remove('open')"><img alt=""></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
 
 <script>
 const P=[
-{id:"polymath",n:"01 · ANDROID APP",f:["app","ai"],t:"Polymath",tl:"Master many. Overthink none.",img:"img/polymath.png",st:"Built · APK ready",
+{id:"polymath",n:"01 · ANDROID APP",f:["app","ai"],t:"Polymath",tl:"Master many. Overthink none.",k:"polymath",st:"Built · APK ready",
 d:"A habit and growth app for multi-skilled people, with an AI coach, focus timer, journal and insights.",stack:["React Native","Expo","TypeScript","Supabase","Groq LLM","Edge Functions"],
 p:"Curious, multi-talented people want to grow in many directions, but they drown in choices: too many paths, overthinking, all-or-nothing streak guilt, invisible progress, and AI coaches that are expensive or harvest their data.",
 s:"A calm personal coach. You create your own habits, the Today screen shows only what's due, a focus timer keeps you on task, and an 'I'm overthinking' AI reset turns a brain-dump into one action you can do in under 10 minutes.",
@@ -189,7 +197,7 @@ u:["Every habit has a 'tiny version' for low-energy days, and progress follows '
 fe:["Today, Plan, Insights (week/month/year)","AI Coach, Journal with insights, Focus timer","Learn library, Ideas, Spoken-English practice","Works on-device or synced"],
 r:"Solo: wrote the PRD, TRD and growth plan, designed the UI, built the app and backend, and made the launch videos.",
 links:[["GitHub","https://github.com/Amitcvrce/polymath"],["Download APK","https://github.com/Amitcvrce/polymath/releases/tag/v1.0"]]},
-{id:"video",n:"02 · GENERATIVE VIDEO",f:["ai"],t:"Polymath Promo Engine",tl:"Videos written as code.",img:"img/polymath-video.png",st:"5 videos rendered",
+{id:"video",n:"02 · GENERATIVE VIDEO",f:["ai"],t:"Polymath Promo Engine",tl:"Videos written as code.",k:"video",st:"5 videos rendered",
 d:"Explainer and story videos generated in code, with AI voice-over in English and Bengali.",stack:["Remotion","React","TypeScript","ElevenLabs","Node scripts"],
 p:"Launching an app needs a steady stream of promo videos in several languages. Agencies are costly, and editing by hand is slow and hard to repeat.",
 s:"A video pipeline in React. Scenes, captions and timing live in code and JSON scripts, ElevenLabs generates the voice-over, and Remotion renders MP4s automatically.",
@@ -197,7 +205,7 @@ u:["Change a line of script and a new localised video comes out","Bengali and En
 fe:["How-to-use explainer","'Riya' story in English and Bengali","Reusable scene kit"],
 r:"Solo: script, storyboard, animation code and voice direction.",
 links:[["GitHub","https://github.com/Amitcvrce/polymath-video"],["Watch videos","https://github.com/Amitcvrce/polymath-video/releases/tag/videos-v1"]]},
-{id:"atlas",n:"03 · FITNESS APP",f:["app"],t:"Atlas",tl:"Train. Track. Transform.",img:"img/atlas.png",st:"Built · multi-user",
+{id:"atlas",n:"03 · FITNESS APP",f:["app"],t:"Atlas",tl:"Train. Track. Transform.",k:"atlas",st:"Built · multi-user",
 d:"A gym tracker with a live logger, rest timer, 61-exercise library, PRs and progressive-overload hints.",stack:["React Native","Expo","TypeScript","Supabase","Postgres RLS"],
 p:"Gym apps are either cluttered and paywalled, or too simple to show real progress. Friends who train together can't each keep their own data in one shared app.",
 s:"A dark, minimal tracker with a real backend. Each friend gets their own synced account, a live workout logger and deep per-exercise analytics.",
@@ -205,7 +213,7 @@ u:["A smart 'what should I train' pick based on your most-rested muscle group","
 fe:["Live logger with rest timer and warm-up sets","61 exercises with photos and YouTube cues","Routines, history heatmap, personal records (estimated 1RM)","Weekly volume, muscle balance, recovery"],
 r:"Solo: product, UX, schema design, app and backend.",
 links:[["GitHub","https://github.com/Amitcvrce/atlas"]]},
-{id:"aaranya",n:"04 · ANDROID TV",f:["app","ai"],t:"Aaranya TV",tl:"A TV built for one little girl.",img:"img/aaranya.png",st:"Running at home",
+{id:"aaranya",n:"04 · ANDROID TV",f:["app","ai"],t:"Aaranya TV",tl:"A TV built for one little girl.",k:"aaranya",st:"Running at home",
 d:"A personalised TV launcher and a 'Baba's Note' app for my daughter, with AI-generated themes and screensavers.",stack:["Android TV","Kotlin","Leanback","Python","Pillow","ADB"],
 p:"Stock TV home screens push endless content and ads at kids. A child should see what's meaningful to her: her hobbies, her photos and her parents' values.",
 s:"A custom Leanback launcher showing only approved apps as big friendly tiles, plus Baba's Note, which puts a father's life lessons on the TV in a beautiful font.",
@@ -213,7 +221,7 @@ u:["Built around one child: her dance, swimming, karate and cycling","Python gen
 fe:["Kid-safe launcher","Baba's Note values app","Generated theme pack"],
 r:"Solo: concept, Android build and design.",
 links:[["GitHub","https://github.com/Amitcvrce/aaranya-tv"]]},
-{id:"vba",n:"05 · COMMUNITY WEB",f:["web"],t:"Varthur Bengali Association",tl:"A community, online and on air.",img:"img/vba.png",st:"Live",
+{id:"vba",n:"05 · COMMUNITY WEB",f:["web"],t:"Varthur Bengali Association",tl:"A community, online and on air.",k:"vba",st:"Live",
 d:"A community site with events, Durga Puja coverage, sponsors, a CMS and an internet radio.",stack:["Astro","Netlify","Decap CMS","Design system"],
 p:"The old website didn't work and looked like every generic template. Volunteers couldn't update it without a developer, and the community had no digital home outside puja season.",
 s:"A warm, story-driven site with Bengali script used as visual texture. Non-technical committee members manage events, photos and the radio playlist through a no-code CMS.",
@@ -221,28 +229,39 @@ u:["VBA Radio as the flagship feature, keeping people coming back all year","Rea
 fe:["Events and Durga Puja hub with countdown","Gallery, membership, sponsors","CMS at /admin","VBA Radio"],
 r:"Product, design direction and build.",
 links:[["Live site","https://varthurbengaliassociation.in"],["GitHub","https://github.com/Amitcvrce/vba-website"]]},
-{id:"techceler",n:"06 · EDTECH · WEB",f:["web","ai"],t:"Techceler & EDUmitra",tl:"Helping schools see themselves clearly.",img:"",g:"🎓",st:"Live",
-d:"A consultancy website with a blog, plus EDUmitra, a 40-pillar school-improvement framework that produces board reports.",stack:["Eleventy","Netlify CMS","HTML/CSS","Data reports","AI-assisted analysis"],
-p:"School owners and principals have no structured view of how the institution is really doing beyond exam results. They only find problems when a crisis hits.",
-s:"EDUmitra scores a school across 10 domains and 40 pillars, generates board-ready reports, and maps each gap to a micro-app or vendor recommendation.",
-u:["A structured 40-pillar framework instead of gut feel","Board reports a school can act on","Each micro-app is honestly rated: build now, phase 2, use a vendor, or defer"],
-fe:["Consultancy website with a blog","School board report generator","Micro-app use-case catalogue and voting deck","PRD v3.0 and pitch deck"],
-r:"Co-founder: product strategy, framework design, website and reports.",
-links:[["Live site","https://techceler.in"],["GitHub","https://github.com/Amitcvrce/techceler-website"]]}
+{id:"techceler",n:"06 · CONSULTING WEB",f:["web"],t:"Techceler",tl:"CIO-as-a-service for India's MSMEs.",k:"techceler",st:"Live",
+d:"A website for a technology consultancy that brings enterprise-grade IT strategy to small and mid-sized businesses.",stack:["Eleventy","Nunjucks","Netlify","Decap CMS","Design system"],
+p:"India has more than 60 million MSMEs, and fewer than 5% have a technology strategy. Owners rarely understand what a fractional CIO does, and generic consultancy sites don't explain it.",
+s:"A bold, dark, data-led website that explains the offer in owners' language, with sector pages, a services breakdown, an insights blog editors can update through a CMS, and a clear 'Talk to us' path.",
+u:["Leads with the business case, using real MSME numbers","A blog that non-technical editors run through a CMS","A custom design system for consistent pages"],
+fe:["Home, Services, Sectors, About","Insights blog with CMS","Subscribe and contact flows","SEO: sitemap and robots"],
+r:"Designed and built the website, the design system and the blog workflow.",
+links:[["Live site","https://techceler.in"],["GitHub","https://github.com/Amitcvrce/techceler-website"]]},
+{id:"edumitra",n:"07 · EDTECH FRAMEWORK",f:["web","ai"],t:"EDUmitra",tl:"A maturity model for India's schools.",k:"edumitra",st:"Live",
+d:"A structured assessment of a school's digital readiness across 10 domains and 40+ pillars, delivered as a board-ready report.",stack:["Framework design","Data reports","HTML/CSS","AI-assisted analysis","Excel modelling"],
+p:"School owners and principals have no structured view of how well technology supports their institution beyond exam results. They only find problems when a crisis hits.",
+s:"EDUmitra scores a school across 10 domains (academics, admissions, finance, HR, communication, infrastructure, security and more) and 40+ pillars, then turns the gaps into a clear, prioritised board report.",
+u:["A structured 40-pillar maturity model instead of gut feel","Board-ready reports a school can act on","Each recommendation is honestly rated: build now, phase 2, use a vendor, or defer"],
+fe:["10-domain, 40+ pillar framework","Board report generator","Micro-app use-case catalogue","Public product page"],
+r:"Framework design, report design and the product web page.",
+links:[["Live page","https://techceler.in/edumitra.html"],["GitHub","https://github.com/Amitcvrce/techceler-website"]]}
 ];
+const N={"polymath": 8, "video": 5, "atlas": 8, "aaranya": 7, "vba": 7, "techceler": 4, "edumitra": 4};P.forEach(x=>{x.imgs=Array.from({length:N[x.k]},(_,i)=>`img/${x.k}/${i+1}.jpg`);x.img=x.imgs[0]});
 const grid=document.getElementById('grid');
-grid.innerHTML=P.map(x=>`<article class="card" tabindex="0" data-id="${x.id}" data-f="${x.f.join(' ')}"><div class="shine"></div><span class="status mono">${x.st}</span>${x.img?`<div class="shot"><img src="${x.img}" alt="${x.t}" loading="lazy"></div>`:`<div class="glyph">${x.g}</div>`}<div class="b"><div class="n mono">${x.n}</div><h3>${x.t}</h3><p>${x.d}</p><div class="chips mono">${x.stack.slice(0,4).map(s=>`<span>${s}</span>`).join('')}</div><div class="more mono">View case study</div></div></article>`).join('');
+grid.innerHTML=P.map(x=>`<article class="card" tabindex="0" data-id="${x.id}" data-f="${x.f.join(' ')}"><div class="shine"></div><span class="status mono">${x.st}</span>${`<div class="shot"><img src="${x.img}" alt="${x.t}" loading="lazy"></div>`}<div class="b"><div class="n mono">${x.n}</div><h3>${x.t}</h3><p>${x.d}</p><div class="chips mono">${x.stack.slice(0,4).map(s=>`<span>${s}</span>`).join('')}</div><div class="more mono">View case study</div></div></article>`).join('');
 const modal=document.getElementById('modal'),sheet=document.getElementById('sheet');
 function openP(id){const x=P.find(p=>p.id==id);let i=0;const dl=()=>`style="animation-delay:${(i++)*.08}s"`;
-sheet.innerHTML=`<div class="hd">${x.img?`<img src="${x.img}" alt="">`:`<div class="glyph">${x.g}</div>`}<button class="x" aria-label="Close">✕</button></div><div class="sb"><div class="n mono">${x.n}</div><h3>${x.t}</h3><p class="tl mono">${x.tl}</p>
+sheet.innerHTML=`<div class="hd"><img src="${x.img}" alt=""><button class="x" aria-label="Close">✕</button></div><div class="sb"><div class="n mono">${x.n}</div><h3>${x.t}</h3><p class="tl mono">${x.tl}</p>
+<div class="gal">${x.imgs.map(u=>`<img src="${u}" alt="${x.t} screenshot" loading="lazy" onclick="zoom(this.src)">`).join('')}</div>
 <div class="blocks"><div class="blk p" ${dl()}><h4 class="mono">⚠ Problem</h4><p>${x.p}</p></div><div class="blk s" ${dl()}><h4 class="mono">✦ Solution</h4><p>${x.s}</p></div>
 <div class="blk u" ${dl()}><h4 class="mono">★ USP</h4><ul>${x.u.map(v=>`<li>${v}</li>`).join('')}</ul></div><div class="blk r" ${dl()}><h4 class="mono">◆ Key features</h4><ul>${x.fe.map(v=>`<li>${v}</li>`).join('')}</ul></div>
 <div class="blk wide" ${dl()}><h4 class="mono" style="color:var(--c1)">⚙ Tech stack</h4><div class="chips mono">${x.stack.map(s=>`<span>${s}</span>`).join('')}</div></div>
 <div class="blk wide" ${dl()}><h4 class="mono" style="color:var(--c4)">👤 My role</h4><p>${x.r}</p></div></div>
 <div class="links">${x.links.map((l,k)=>`<a class="btn ${k?'ghost':''}" href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div></div>`;
 modal.classList.add('open');document.body.style.overflow='hidden';sheet.scrollTop=0;sheet.querySelector('.x').onclick=closeP;}
+function zoom(u){const z=document.getElementById('zoom');z.querySelector('img').src=u;z.classList.add('open')}
 function closeP(){modal.classList.remove('open');document.body.style.overflow='';}
-modal.onclick=e=>{if(e.target==modal)closeP()};addEventListener('keydown',e=>e.key=='Escape'&&closeP());
+modal.onclick=e=>{if(e.target==modal)closeP()};addEventListener('keydown',e=>{if(e.key!='Escape')return;const z=document.getElementById('zoom');z.classList.contains('open')?z.classList.remove('open'):closeP()});
 document.querySelectorAll('.card').forEach(c=>{c.onclick=()=>openP(c.dataset.id);c.onkeydown=e=>e.key=='Enter'&&openP(c.dataset.id);
  c.onmousemove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform=`rotateY(${(x-.5)*10}deg) rotateX(${(.5-y)*10}deg) translateY(-6px)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')};
  c.onmouseleave=()=>c.style.transform='';});
