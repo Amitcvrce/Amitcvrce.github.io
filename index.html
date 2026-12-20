@@ -5,13 +5,14 @@
 <style>
 :root{--bg:#000;--ink:#eafff0;--mute:#a8d8b8;--c1:#00ff66;--c2:#00c853;--c3:#b6ff00;--c4:#7dffb0;--glass:rgba(2,14,6,.92);--line:rgba(0,255,102,.2)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 "Cascadia Code",Consolas,ui-monospace,monospace;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
 .mono{font-family:"Cascadia Code",Consolas,ui-monospace,monospace}
-#fx{position:fixed;inset:0;z-index:-1;opacity:.5;transition:opacity .6s}body.deep #fx{opacity:.3}
+#fx{position:fixed;inset:0;z-index:-1;opacity:.4;transition:opacity .8s}body.deep #fx,body.nohero #fx{opacity:0}
 .aurora{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 0%,rgba(0,255,102,.10),transparent 60%)}
 @keyframes drift{to{transform:translate(4%,-3%) rotate(8deg)}}
 .crt{position:fixed;inset:0;pointer-events:none;z-index:300;background:repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 1px,transparent 1px 4px);mix-blend-mode:multiply}
 .boot{position:fixed;inset:0;z-index:400;background:#000;color:var(--c1);padding:8vh 8vw;font-size:1.05rem;transition:opacity .8s}.boot.done{opacity:0;pointer-events:none}.boot p{margin:.3em 0;text-shadow:0 0 8px var(--c1)}
+h1,nav,.n,.when,.role2,.chips,.subh{font-family:"Cascadia Code",Consolas,ui-monospace,monospace}
 h1,.logo{text-shadow:0 0 10px rgba(0,255,102,.35)}
 section:not(.hero){position:relative}section:not(.hero):before{content:"";position:absolute;inset:40px -40px 0;z-index:-1;background:radial-gradient(ellipse at center,rgba(0,0,0,.85) 40%,rgba(0,0,0,.4) 80%,transparent);pointer-events:none}
 .cursorglow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(0,255,102,.10),transparent 60%);transform:translate(-50%,-50%)}
@@ -138,6 +139,7 @@ h2.sec:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(-
 .ce{position:relative;margin-bottom:16px}.ce:before{content:"";position:absolute;left:-31px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--c3);box-shadow:0 0 10px var(--c3)}
 .ce small{color:var(--c3)}.ce b{margin-left:10px}.ce p{margin:2px 0 0;color:var(--mute);font-size:.9rem}
 .motto{margin-top:18px;padding:16px 20px;border-left:3px solid var(--c1);background:var(--glass);border-radius:0 12px 12px 0;font-size:1.05rem}
+.priv{opacity:.75;cursor:default;border-style:dashed}.priv:hover{transform:none;color:var(--mute);border-color:var(--line)}
 .tl2{position:relative;margin-left:10px;border-left:1px solid var(--line);padding-left:30px}
 .ev{position:relative;margin-bottom:30px}.ev:before{content:"";position:absolute;left:-36px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--c1);box-shadow:0 0 14px var(--c1);animation:pulse 2s infinite}
 .ev b{display:block}.ev small{color:var(--c3)}.ev p{margin:4px 0 0;color:var(--mute)}
@@ -149,7 +151,7 @@ footer{margin:60px 0 40px;color:var(--mute);font-size:.8rem;text-align:center}
 @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:110px}.about,.blocks{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}nav a{display:none}.sb{padding:0 20px 24px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style></head><body>
-<div class="boot" id="boot"></div><div class="crt"></div><div class="progress" id="prog"></div><canvas id="fx"></canvas><div class="aurora"></div><div class="cursorglow" id="glow"></div>
+<div class="crt"></div><div class="progress" id="prog"></div><canvas id="fx"></canvas><div class="aurora"></div><div class="cursorglow" id="glow"></div>
 <nav><div class="logo mono">AMIT<i>.</i>SAHA</div><div class="mono tabs"><a href="#/home" data-v="home">./home</a><a href="#/professional" data-v="professional">./professional</a><a href="#/side-projects" data-v="side-projects">./side_projects</a><a href="#/contact" data-v="contact">./contact</a></div></nav>
 <main>
 <div class="view" data-view="home">
@@ -159,9 +161,9 @@ footer{margin:60px 0 40px;color:var(--mute);font-size:.8rem;text-align:center}
   <h1>I'm <span class="glitch grad" data-t="Amit Saha">Amit Saha</span>.</h1>
   <div class="headline">Data Center &amp; Operations Leader</div>
   <div class="sub2 mono">AI enthusiast · curious builder · 17+ years turning infrastructure into reliable service</div>
-  <div class="role mono">&gt; currently into: <b id="typed"></b><span class="car"></span></div>
+  <div class="role mono">&gt; focus: <b>DC operations · Linux · Windows · AIX · ESXi · DB2 · Oracle · SQL · cloud + on-prem · SLA/KPI · escalations · AI</b></div>
   <p class="bio">I keep data centers running: operating systems, databases, VMware ESXi, cloud and on-prem, plus the service layer of SLAs, escalations and ITIL. Today I lead data-center server delivery at Mercedes-Benz R&amp;D India. I'm also endlessly curious about technology, so I explore AI by building with it: dashboards and tools at work, apps and AI experiments at home.</p>
-  <div class="btns"><a class="btn" href="#/professional">View my career</a><a class="btn ghost" href="#/side-projects">Side projects</a></div>
+  <div class="btns"><a class="btn" href="#/professional">View my career</a><a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener">Résumé (PDF) ↓</a><a class="btn ghost" href="#/side-projects">Side projects</a></div>
  </div>
  <div class="avatar-wrap">
   <div class="ring r2"></div><div class="ring"></div>
@@ -267,7 +269,7 @@ footer{margin:60px 0 40px;color:var(--mute);font-size:.8rem;text-align:center}
  <div class="contact">
   <h2 class="sec mono" style="justify-content:center">Contact</h2>
   <div class="big">Let's talk.</div><p style="color:var(--mute);max-width:520px;margin:-14px auto 26px">Open to conversations about data center operations, service delivery and infrastructure governance.</p>
-  <div class="btns" style="justify-content:center"><a class="btn" href="https://github.com/Amitcvrce" target="_blank" rel="noopener">GitHub ↗</a><a class="btn ghost" href="https://www.linkedin.com/in/amit-saha-2ba91a105/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+  <div class="btns" style="justify-content:center"><a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé (PDF) ↓</a><a class="btn ghost" href="https://github.com/Amitcvrce" target="_blank" rel="noopener">GitHub ↗</a><a class="btn ghost" href="https://www.linkedin.com/in/amit-saha-2ba91a105/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
  </div>
 </section>
 </div>
@@ -348,7 +350,7 @@ sheet.innerHTML=`<div class="hd"><img src="${x.img}" alt=""><button class="x" ar
 <div class="blk u" ${dl()}><h4 class="mono">★ USP</h4><ul>${x.u.map(v=>`<li>${v}</li>`).join('')}</ul></div><div class="blk r" ${dl()}><h4 class="mono">◆ Key features</h4><ul>${x.fe.map(v=>`<li>${v}</li>`).join('')}</ul></div>
 <div class="blk wide" ${dl()}><h4 class="mono" style="color:var(--c1)">⚙ Tech stack</h4><div class="chips mono">${x.stack.map(s=>`<span>${s}</span>`).join('')}</div></div>
 <div class="blk wide" ${dl()}><h4 class="mono" style="color:var(--c4)">👤 My role</h4><p>${x.r}</p></div></div>
-<div class="links">${x.links.map((l,k)=>`<a class="btn ${k?'ghost':''}" href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div></div>`;
+<div class="links">${x.links.map((l,k)=>/github\.com\/Amitcvrce\//.test(l[1])?`<span class="btn ghost priv" title="Private repository">🔒 ${l[0]=='GitHub'?'Private repo':l[0]} · on request</span>`:`<a class="btn ${k?'ghost':''}" href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div></div>`;
 modal.classList.add('open');document.body.style.overflow='hidden';sheet.scrollTop=0;sheet.querySelector('.x').onclick=closeP;}
 function zoom(u){const z=document.getElementById('zoom');z.querySelector('img').src=u;z.classList.add('open')}
 function closeP(){modal.classList.remove('open');document.body.style.overflow='';}
@@ -419,8 +421,7 @@ document.querySelectorAll('.card').forEach(c=>{c.onclick=()=>openP(c.dataset.id)
  c.onmouseleave=()=>c.style.transform='';});
 document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#filters button').forEach(o=>o.classList.remove('on'));b.classList.add('on');
  document.querySelectorAll('.card').forEach(c=>{c.style.display=(b.dataset.f=='all'||c.dataset.f.includes(b.dataset.f))?'':'none'})});
-const roles=["DC operations & service delivery.","Linux · Windows · AIX · ESXi.","DB2 · Oracle · SQL Server · MongoDB.","cloud + on-prem.","SLA / KPI & escalations.","LLMs & generative AI.","building apps after hours."];let ri=0,ci=0,del=false;const ty=document.getElementById('typed');
-(function tick(){const w=roles[ri];ty.textContent=w.slice(0,ci);if(!del&&ci<w.length)ci++;else if(del&&ci>0)ci--;else if(!del){del=true;return setTimeout(tick,1500)}else{del=false;ri=(ri+1)%roles.length}setTimeout(tick,del?40:85)})();
+
 const lines=["$ whoami","amit_saha — Data Center & Operations Leader · AI enthusiast","$ cat career.log","2021–now  DC Server Delivery Manager","2016–2021 Daimler System Responsible · EDC infra SME","2009–2016 DB2 DBA · Lloyds · RBS · Guardian Life","$ cat dc_stack.txt","OS: Linux · Windows · AIX","DB: DB2 · Oracle · SQL Server · MySQL · MongoDB","VM: VMware ESXi · cloud + on-prem","Ops: SLA/KPI · ITIL · escalations","$ ls side_projects/","polymath  atlas  aaranya-tv  vba  techceler  edumitra_"];
 const term=document.getElementById('term');let li=0,lc=0,started=false;function tt(){if(li>=lines.length)return;const l=lines[li];if(lc<=l.length){term.textContent=lines.slice(0,li).join('\n')+(li?'\n':'')+l.slice(0,lc);lc++;setTimeout(tt,l.startsWith('$')?60:18)}else{li++;lc=0;setTimeout(tt,250)}}
 const sk=["Data Center Operations","Linux","Windows","AIX","DB2","Oracle","SQL Server","MySQL","MongoDB","VMware ESXi","Virtual Machines","Cloud & On-prem","Firewalls & Load Balancers","Storage","MQ","Escalation Management","SLA / KPI","ITIL Incident · Problem · Change","Release & Patch","EOS & Vulnerability","Vendor Governance","DC Insights Dashboards"];
@@ -431,7 +432,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 // page router
 function route(){let v=(location.hash.match(/^#\/([\w-]+)/)||[])[1]||'home';if(!document.querySelector(`.view[data-view="${v}"]`))v='home';
- document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.dataset.view==v));
+ document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.dataset.view==v));document.body.classList.toggle('nohero',v!='home');
  document.querySelectorAll('nav .tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v==v));
  const act=document.querySelector(`.view[data-view="${v}"]`);act.querySelectorAll('.reveal').forEach(el=>el.classList.add('on'));
  act.querySelectorAll('[data-c]').forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;const t=+el.dataset.c;let n=0;const id=setInterval(()=>{el.textContent=++n;if(n>=t)clearInterval(id)},60)});
@@ -442,7 +443,7 @@ function route(){let v=(location.hash.match(/^#\/([\w-]+)/)||[])[1]||'home';if(!
 addEventListener('hashchange',route);
 
 const prog=document.getElementById('prog'),glow=document.getElementById('glow');
-addEventListener('scroll',()=>document.body.classList.toggle('deep',scrollY>innerHeight*.6));addEventListener('scroll',()=>prog.style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%');
+addEventListener('scroll',()=>document.body.classList.toggle('deep',scrollY>innerHeight*.5));addEventListener('scroll',()=>prog.style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%');
 const cv=document.getElementById('fx'),cx=cv.getContext('2d');let W,H,cols,drops;const FS=16;
 const glyphs='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワ0123456789ABCDEF<>{}=+*'.split('');
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;cols=Math.ceil(W/FS);drops=Array.from({length:cols},()=>Math.random()*-H/FS)}
@@ -455,11 +456,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=0;
 const SC='アカサタナ01<>/#$%';function scramble(el){const fin=el.textContent;let f=0;const id=setInterval(()=>{el.textContent=fin.split('').map((c,k)=>k<f?c:(c==' '?' ':SC[Math.random()*SC.length|0])).join('');f+=1.5;if(f>=fin.length){el.textContent=fin;clearInterval(id)}},28)}
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){scramble(e.target);so.unobserve(e.target)}}),{threshold:.6});
 document.querySelectorAll('h2.sec').forEach(h=>so.observe(h));
-// boot sequence
-(function(){const b=document.getElementById('boot');if(sessionStorage.booted||still){b.remove();return}sessionStorage.booted=1;
-const L=['> connecting to amit.saha …','> loading career [17 years] ……… OK','> loading side_projects [7] ……… OK','> rendering interface ……… OK','> welcome.'];let k=0;
-(function nx(){if(k<L.length){const p=document.createElement('p');p.textContent=L[k++];b.appendChild(p);setTimeout(nx,320)}else{setTimeout(()=>{b.classList.add('done');setTimeout(()=>b.remove(),900)},400)}})();
-b.onclick=()=>{b.classList.add('done');setTimeout(()=>b.remove(),900)}})();
+
 route();
 </script>
 </body></html>

@@ -1,3 +1,4 @@
 *.pdf
+!resume.pdf
 *.doc
 *.docx
