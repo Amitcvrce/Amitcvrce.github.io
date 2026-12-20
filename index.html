@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amit Saha · Portfolio</title>
-<meta name="description" content="Amit Saha — product builder. Apps, AI tools, websites and generative video built after hours.">
+<title>Amit Saha · Data Center Specialist</title>
+<meta name="description" content="Amit Saha: Data Center Specialist. 17+ years across OS, databases, VMware ESXi, cloud and on-prem, escalation management and SLA/KPI governance.">
 <style>
 :root{--bg:#000;--ink:#eafff0;--mute:#a8d8b8;--c1:#00ff66;--c2:#00c853;--c3:#b6ff00;--c4:#7dffb0;--glass:rgba(2,14,6,.92);--line:rgba(0,255,102,.2)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -52,6 +52,10 @@ h1{font-size:clamp(2.8rem,6.5vw,5.4rem);line-height:1;margin:.5rem 0 1rem;font-w
 .cf1{top:8%;left:-8%;color:var(--c1)}.cf2{bottom:14%;right:-10%;color:var(--c3);animation-delay:-2s}.cf3{bottom:-2%;left:6%;color:var(--c4);animation-delay:-3.5s}
 .scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--mute);font-size:.7rem;letter-spacing:.3em;animation:float 2.5s infinite}
 section{padding:90px 0 20px}
+.view{display:none}.view.active{display:block;animation:viewin .6s ease}@keyframes viewin{from{opacity:0;transform:translateY(16px)}}
+.view:not([data-view=home]){padding-top:40px;min-height:80vh}
+nav .tabs a{position:relative;padding:4px 0}nav .tabs a.on{color:var(--c1)}nav .tabs a.on:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--c1);box-shadow:0 0 8px var(--c1)}
+@media(max-width:860px){nav .tabs a{display:inline;margin-left:12px;font-size:.75rem}nav{padding:12px 14px}nav .logo{font-size:.8rem}}
 h2.sec{font-size:.82rem;letter-spacing:.32em;text-transform:uppercase;color:var(--c1);margin:0 0 10px;display:flex;align-items:center;gap:14px}
 h2.sec:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--c1),transparent)}
 .big{font-size:clamp(1.8rem,3.6vw,2.7rem);font-weight:800;letter-spacing:-.02em;margin:0 0 30px}
@@ -123,6 +127,11 @@ h2.sec:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(-
 .sigc:hover{transform:translateY(-6px);border-color:var(--c1);box-shadow:0 20px 50px -25px var(--c1)}
 .sigc h3{margin:4px 0 6px;font-size:1.1rem}.sigc p{margin:0;color:var(--mute);font-size:.88rem}
 @media(max-width:960px){.sig{grid-template-columns:1fr 1fr}}@media(max-width:600px){.sig{grid-template-columns:1fr}}
+.xp{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:10px}
+.xc{padding:18px;border-radius:14px;background:var(--glass);border:1px solid var(--line);transition:transform .3s,border-color .3s}
+.xc:hover{transform:translateY(-4px);border-color:var(--c1)}.xc i{font-style:normal;font-size:1.5rem;color:var(--c1);display:block;text-shadow:0 0 10px var(--c1)}
+.xc b{display:block;margin:6px 0 4px}.xc p{margin:0;color:var(--mute);font-size:.84rem}
+@media(max-width:960px){.xp{grid-template-columns:1fr 1fr}}
 .tl2{position:relative;margin-left:10px;border-left:1px solid var(--line);padding-left:30px}
 .ev{position:relative;margin-bottom:30px}.ev:before{content:"";position:absolute;left:-36px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--c1);box-shadow:0 0 14px var(--c1);animation:pulse 2s infinite}
 .ev b{display:block}.ev small{color:var(--c3)}.ev p{margin:4px 0 0;color:var(--mute)}
@@ -135,43 +144,58 @@ footer{margin:60px 0 40px;color:var(--mute);font-size:.8rem;text-align:center}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style></head><body>
 <div class="boot" id="boot"></div><div class="crt"></div><div class="progress" id="prog"></div><canvas id="fx"></canvas><div class="aurora"></div><div class="cursorglow" id="glow"></div>
-<nav><div class="logo mono">AMIT<i>.</i>SAHA</div><div class="mono"><a href="#about">./about</a><a href="#work">./professional</a><a href="#projects">./side_projects</a><a href="#journey">./log</a><a href="#contact">./contact</a></div></nav>
+<nav><div class="logo mono">AMIT<i>.</i>SAHA</div><div class="mono tabs"><a href="#/home" data-v="home">./home</a><a href="#/professional" data-v="professional">./professional</a><a href="#/side-projects" data-v="side-projects">./side_projects</a><a href="#/contact" data-v="contact">./contact</a></div></nav>
 <main>
+<div class="view" data-view="home">
 <section class="hero">
  <div>
-  <div class="tag mono">// wake up, visitor… you found amit.saha</div>
+  <div class="tag mono">// data_center_specialist.online</div>
   <h1>I'm <span class="glitch grad" data-t="Amit Saha">Amit Saha</span>.</h1>
-  <div class="role mono">I build <b id="typed"></b><span class="car"></span></div>
-  <p class="bio">A product thinker who ships. After hours, I turn real problems (overthinking, fitness, community, schools, family) into working apps, websites, AI tools and generated videos. I take each one end to end, from PRD to release.</p>
-  <div class="btns"><a class="btn" href="#projects">Explore projects</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+  <div class="role mono">Data Center Specialist · <b id="typed"></b><span class="car"></span></div>
+  <p class="bio"><b style="color:var(--ink)">17+ years keeping data centers running.</b> I work across the full DC stack (operating systems, databases, VMware ESXi and virtualisation, cloud and on-prem) and the service layer on top: SLAs and KPIs, escalation management and ITIL operations. Today I'm Data Center Server Delivery Manager at Mercedes-Benz R&amp;D India. After hours, I build apps and AI tools.</p>
+  <div class="btns"><a class="btn" href="#/professional">View my career</a><a class="btn ghost" href="#/side-projects">Side projects</a></div>
  </div>
  <div class="avatar-wrap">
   <div class="ring r2"></div><div class="ring"></div>
   <div class="avatar"><div><img src="img/photo.jpg" alt="Amit Saha" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ini grad',textContent:'AS'}))"></div></div>
-  <div class="chipfloat cf1 mono">&lt;ProductBuilder/&gt;</div><div class="chipfloat cf2 mono">AI · Mobile · Web</div><div class="chipfloat cf3 mono">● shipping</div>
+  <div class="chipfloat cf1 mono">&lt;DC_Specialist/&gt;</div><div class="chipfloat cf2 mono">OS · DB · ESXi · Cloud</div><div class="chipfloat cf3 mono">● MBRDI</div>
  </div>
- <div class="scroll mono">SCROLL ↓</div>
+ <div class="scroll mono">SCROLL ↓ ABOUT</div>
 </section>
 
 <section id="about" class="reveal">
  <h2 class="sec mono">About</h2>
- <div class="big">Idea → PRD → design → code → launch.</div>
+ <div class="big">The whole data center, <span class="grad">from the server to the SLA.</span></div>
  <div class="stats mono">
-  <div class="stat"><b data-c="7">0</b><small>projects shipped</small></div>
-  <div class="stat"><b data-c="3">0</b><small>mobile & TV apps</small></div>
-  <div class="stat"><b data-c="2">0</b><small>live websites</small></div>
-  <div class="stat"><b data-c="2">0</b><small>languages voiced by AI</small></div>
+  <div class="stat"><b data-c="17">0</b><small>years in IT</small></div>
+  <div class="stat"><b data-c="10">0</b><small>years at Mercedes-Benz R&amp;D</small></div>
+  <div class="stat"><b data-c="4">0</b><small>signature initiatives</small></div>
+  <div class="stat"><b data-c="7">0</b><small>side projects shipped</small></div>
+ </div>
+<h4 class="mono subh" style="margin-top:34px">&gt; dc_expertise</h4>
+ <div class="xp">
+  <div class="xc"><i>⌬</i><b>Operating Systems</b><p>Linux, Windows and AIX server estates</p></div>
+  <div class="xc"><i>⛁</i><b>Databases</b><p>DB2 (z/OS &amp; LUW), Oracle, SQL Server, MySQL, MongoDB</p></div>
+  <div class="xc"><i>▣</i><b>Virtualisation</b><p>VMware ESXi hosts and virtual machines</p></div>
+  <div class="xc"><i>☁</i><b>Cloud &amp; On-prem</b><p>Hybrid estates across the data center and the cloud</p></div>
+  <div class="xc"><i>⇄</i><b>Network &amp; Access</b><p>Firewall rules, load balancers and access management</p></div>
+  <div class="xc"><i>⚑</i><b>Escalation Management</b><p>A single accountable owner when delivery breaks</p></div>
+  <div class="xc"><i>◔</i><b>SLA / KPI Governance</b><p>Measuring and enforcing vendor service levels</p></div>
+  <div class="xc"><i>⟳</i><b>DC Operations &amp; Service</b><p>ITIL incident, problem and change, plus release, patch, EOS and vulnerabilities</p></div>
  </div>
  <div class="about">
-  <div><p>I work where product, design and technology meet. Every project here started from a real problem that I, or people around me, faced. For each one I wrote the problem statement and requirements, designed the experience, built it with modern tools and AI pair-programming, and shipped it to real users.</p><p>I care about calm, beautiful interfaces, privacy by design, and making AI useful and affordable, not just a buzzword.</p></div>
+  <div><p>I'm a data center specialist. I understand how the whole stack fits together, from operating systems, databases and VMware ESXi to cloud and on-prem, and how to run it as a service. At Mercedes-Benz R&amp;D India I lead data-center server delivery governance at Mercedes-Benz R&amp;D India. After the infrastructure moved to a third-party IT services vendor, I hold that vendor to account: SLAs and KPIs, escalations, and ITIL incident, problem and change management. I built DC Insights, a six-dashboard view of data-center health, and the governance frameworks for release, patch, end-of-support and vulnerability management.</p><p>Before that I was the infrastructure SME for European Data Center projects, and earlier a DB2 DBA for Lloyds, RBS and Guardian Life. Outside work I build side projects (Android apps, websites, AI tools), because I like taking an idea all the way to something real.</p>
+   <div class="btns" style="margin-top:18px"><a class="btn" href="#/professional">Career &amp; case studies →</a><a class="btn ghost" href="#/side-projects">Side projects →</a></div></div>
   <div class="term mono"><div class="bar"><i></i><i></i><i></i></div><pre id="term"></pre></div>
  </div>
  <div class="marquee"><div class="track mono" id="track"></div></div>
 </section>
 
+</div>
+<div class="view" data-view="professional">
 <section id="work" class="reveal">
- <h2 class="sec mono">01 // Professional</h2>
- <div class="big">17+ years in technology: from DB2 databases to running data-center delivery at Mercedes-Benz.</div>
+ <h2 class="sec mono">Professional</h2>
+ <div class="big">Data Center Specialist: 17+ years from DB2 databases to running data-center delivery at Mercedes-Benz.</div>
  <h4 class="mono subh">&gt; signature_work</h4>
  <div class="sig">
   <div class="sigc" tabindex="0" data-cs="dci"><div class="n mono">MBRDI · DASHBOARDS</div><h3>DC Insights</h3><p>A six-dashboard view of data-center health, including DC Resilience.</p><div class="more mono">Read case study</div></div>
@@ -194,9 +218,11 @@ footer{margin:60px 0 40px;color:var(--mute);font-size:.8rem;text-align:center}
  </div>
 </section>
 
+</div>
+<div class="view" data-view="side-projects">
 <section id="projects" class="reveal">
- <h2 class="sec mono">02 // Side Projects</h2>
- <div class="big">Things I've built. <span class="grad">Click to dive in.</span></div>
+ <h2 class="sec mono">Side Projects</h2>
+ <div class="big">What I build after hours. <span class="grad">Click to dive in.</span></div>
  <div class="filters mono" id="filters"><button class="on" data-f="all">All</button><button data-f="app">Apps</button><button data-f="web">Web</button><button data-f="ai">AI</button></div>
  <div class="grid" id="grid"></div>
 </section>
@@ -204,7 +230,7 @@ footer{margin:60px 0 40px;color:var(--mute);font-size:.8rem;text-align:center}
 
 
 <section id="journey" class="reveal">
- <h2 class="sec mono">Build Log</h2>
+ <h2 class="sec mono">Side-Project Log</h2>
  <div class="big">The journey so far.</div>
  <div class="tl2">
   <div class="ev"><small class="mono">2026 · Q4</small><b>Polymath + AI Promo Engine</b><p>A habit app with an AI coach, plus programmatic videos in English and Bengali.</p></div>
@@ -217,13 +243,16 @@ footer{margin:60px 0 40px;color:var(--mute);font-size:.8rem;text-align:center}
 
 
 
+</div>
+<div class="view" data-view="contact">
 <section id="contact" class="reveal">
  <div class="contact">
   <h2 class="sec mono" style="justify-content:center">Contact</h2>
-  <div class="big">Let's build something.</div>
+  <div class="big">Let's talk.</div><p style="color:var(--mute);max-width:520px;margin:-14px auto 26px">Open to conversations about data center operations, service delivery and infrastructure governance.</p>
   <div class="btns" style="justify-content:center"><a class="btn" href="https://github.com/Amitcvrce" target="_blank" rel="noopener">GitHub ↗</a><a class="btn ghost" href="https://www.linkedin.com/in/amit-saha-2ba91a105/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
  </div>
 </section>
+</div>
 <footer class="mono">© 2026 Amit Saha · designed & built by me · source code available on request</footer>
 </main>
 
@@ -372,16 +401,28 @@ document.querySelectorAll('.card').forEach(c=>{c.onclick=()=>openP(c.dataset.id)
  c.onmouseleave=()=>c.style.transform='';});
 document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#filters button').forEach(o=>o.classList.remove('on'));b.classList.add('on');
  document.querySelectorAll('.card').forEach(c=>{c.style.display=(b.dataset.f=='all'||c.dataset.f.includes(b.dataset.f))?'':'none'})});
-const roles=["Android apps.","AI coaches.","community websites.","generative videos.","products, end to end."];let ri=0,ci=0,del=false;const ty=document.getElementById('typed');
+const roles=["DC operations & service.","Linux · Windows · AIX.","databases: DB2, Oracle, SQL.","VMware ESXi & VMs.","cloud + on-prem.","escalation management.","SLA / KPI governance."];let ri=0,ci=0,del=false;const ty=document.getElementById('typed');
 (function tick(){const w=roles[ri];ty.textContent=w.slice(0,ci);if(!del&&ci<w.length)ci++;else if(del&&ci>0)ci--;else if(!del){del=true;return setTimeout(tick,1500)}else{del=false;ri=(ri+1)%roles.length}setTimeout(tick,del?40:85)})();
-const lines=["$ whoami","amit_saha — product builder","$ cat stack.txt","React Native · Expo · TypeScript","Supabase · Postgres · Edge Functions","Astro · Eleventy · Netlify","Kotlin · Android TV · Python","Remotion · ElevenLabs · Groq LLM","$ status","● shipping side projects after hours_"];
+const lines=["$ whoami","amit_saha — Data Center Specialist","$ cat career.log","2021–now  DC Server Delivery Manager","2016–2021 Daimler System Responsible · EDC infra SME","2009–2016 DB2 DBA · Lloyds · RBS · Guardian Life","$ cat dc_stack.txt","OS: Linux · Windows · AIX","DB: DB2 · Oracle · SQL Server · MySQL · MongoDB","VM: VMware ESXi · cloud + on-prem","Ops: SLA/KPI · ITIL · escalations","$ ls side_projects/","polymath  atlas  aaranya-tv  vba  techceler  edumitra_"];
 const term=document.getElementById('term');let li=0,lc=0,started=false;function tt(){if(li>=lines.length)return;const l=lines[li];if(lc<=l.length){term.textContent=lines.slice(0,li).join('\n')+(li?'\n':'')+l.slice(0,lc);lc++;setTimeout(tt,l.startsWith('$')?60:18)}else{li++;lc=0;setTimeout(tt,250)}}
-const sk=["Product Management","PRD / TRD writing","UX & UI design","React Native","Expo","TypeScript","Supabase","PostgreSQL","Kotlin","Android TV","Astro","Eleventy","Netlify","Remotion","ElevenLabs","Groq / LLMs","Prompt engineering","Growth & marketing","Python","Git & GitHub"];
+const sk=["Data Center Operations","Linux","Windows","AIX","DB2","Oracle","SQL Server","MySQL","MongoDB","VMware ESXi","Virtual Machines","Cloud & On-prem","Firewalls & Load Balancers","Storage","MQ","Escalation Management","SLA / KPI","ITIL Incident · Problem · Change","Release & Patch","EOS & Vulnerability","Vendor Governance","DC Insights Dashboards"];
 document.getElementById('track').innerHTML=[...sk,...sk].map(s=>`<span>${s}</span>`).join('');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('on');
  e.target.querySelectorAll('[data-c]').forEach(el=>{const t=+el.dataset.c;let v=0;const s=setInterval(()=>{el.textContent=++v;if(v>=t)clearInterval(s)},140)});
  if(e.target.id=='about'&&!started){started=true;tt()}io.unobserve(e.target)}),{threshold:.08});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// page router
+function route(){let v=(location.hash.match(/^#\/([\w-]+)/)||[])[1]||'home';if(!document.querySelector(`.view[data-view="${v}"]`))v='home';
+ document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.dataset.view==v));
+ document.querySelectorAll('nav .tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v==v));
+ const act=document.querySelector(`.view[data-view="${v}"]`);act.querySelectorAll('.reveal').forEach(el=>el.classList.add('on'));
+ act.querySelectorAll('[data-c]').forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;const t=+el.dataset.c;let n=0;const id=setInterval(()=>{el.textContent=++n;if(n>=t)clearInterval(id)},60)});
+ act.querySelectorAll('h2.sec').forEach(h=>typeof scramble=='function'&&scramble(h));
+ if(v=='home'&&typeof tt=='function'&&!started){started=true;tt()}
+ document.title='Amit Saha · '+({home:'Data Center Specialist',professional:'Professional','side-projects':'Side Projects',contact:'Contact'})[v];
+ scrollTo(0,0)}
+addEventListener('hashchange',route);
+
 const prog=document.getElementById('prog'),glow=document.getElementById('glow');
 addEventListener('scroll',()=>document.body.classList.toggle('deep',scrollY>innerHeight*.6));addEventListener('scroll',()=>prog.style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%');
 const cv=document.getElementById('fx'),cx=cv.getContext('2d');let W,H,cols,drops;const FS=16;
@@ -398,8 +439,9 @@ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){scramb
 document.querySelectorAll('h2.sec').forEach(h=>so.observe(h));
 // boot sequence
 (function(){const b=document.getElementById('boot');if(sessionStorage.booted||still){b.remove();return}sessionStorage.booted=1;
-const L=['> connecting to amit.saha …','> loading side_projects [7] ……… OK','> decrypting case_studies ……… OK','> rendering interface ……… OK','> welcome.'];let k=0;
+const L=['> connecting to amit.saha …','> loading career [17 years] ……… OK','> loading side_projects [7] ……… OK','> rendering interface ……… OK','> welcome.'];let k=0;
 (function nx(){if(k<L.length){const p=document.createElement('p');p.textContent=L[k++];b.appendChild(p);setTimeout(nx,320)}else{setTimeout(()=>{b.classList.add('done');setTimeout(()=>b.remove(),900)},400)}})();
 b.onclick=()=>{b.classList.add('done');setTimeout(()=>b.remove(),900)}})();
+route();
 </script>
 </body></html>
