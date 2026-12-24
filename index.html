@@ -109,6 +109,8 @@ body.matrix #fx{opacity:1!important;z-index:90;pointer-events:none;-webkit-mask:
 .rtag{position:absolute;left:0;top:0;padding:7px 13px;border-radius:5px;border:1px solid var(--c1);background:rgba(6,13,9,.88);color:var(--ink);font:500 .92rem var(--sans);cursor:pointer;white-space:nowrap}.rtag:after{content:"";position:absolute;left:50%;top:100%;width:1px;height:16px;background:var(--c1)}.rtag:hover{background:var(--c1);color:#04140a}.rtag.hid{visibility:hidden}
 .hbtn{position:absolute;left:16px;bottom:16px;display:flex;gap:8px}.hbtn button{font:500 .95rem var(--sans);padding:10px 16px;border-radius:6px;border:1px solid rgba(170,215,188,.34);background:rgba(6,13,9,.88);color:var(--ink);cursor:pointer}.hbtn button[aria-pressed=true]{background:var(--c1);border-color:var(--c1);color:#04140a}
 @media(max-width:620px){.hallsec{scroll-margin-top:60px}.hall{height:430px}.rtag{font-size:.82rem;padding:5px 9px}}
+.crack{display:none}
+@media(min-width:1000px){.cwrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:44px;align-items:start}.cwrap .ctop{gap:0 24px}.cwrap .call dl{grid-template-columns:170px 1fr}.cwrap .job{grid-template-columns:128px 1fr;gap:22px;scroll-margin-top:100px}.crack{display:block;position:sticky;top:92px;height:min(calc(100vh - 116px),680px)}.crack canvas{display:block;width:100%;height:100%}.cwrap.flat{display:block}.cwrap.flat .crack{display:none}}
 </style></head><body>
 <div class="progress" id="prog"></div><canvas id="fx"></canvas>
 <nav><a class="logo" href="#/home" aria-label="Amit Saha, home" onclick="window.scrollTo(0,0)">Amit Saha</a><div class="tabs"><a href="#/home" data-v="home">Home</a><a href="#/professional" data-v="professional">Career</a><a href="#/side-projects" data-v="side-projects">Side projects</a><a href="#/contact" data-v="contact">Contact</a></div></nav>
@@ -170,7 +172,7 @@ body.matrix #fx{opacity:1!important;z-index:90;pointer-events:none;-webkit-mask:
   <div class="sigc" tabindex="0" data-cs="esc"><h3>Escalation Handling</h3><p>The escalation point when vendor delivery fails a business team.</p><div class="more">Read case study →</div></div>
  </div>
  <h3 class="subh">Career</h3>
- <div class="career">
+ <div class="cwrap"><div><div class="career">
   <div tabindex="0" data-cs="dcsdm" class="job now"><div class="when mono">2021 — 2026</div><div class="what"><h3>Mercedes-Benz Research &amp; Development India (MBRDI)</h3><div class="role2">Data Center Server Delivery Manager</div><p>When Mercedes-Benz outsourced its data-center infrastructure to a third-party IT services vendor, it kept a small set of key governance roles. I was selected for one through an internal interview. I govern that vendor's weekly and monthly server-delivery activities, track SLAs and KPIs, and own escalations. I also run ITIL incident, problem and change management for the server estate: driving major incidents to resolution, leading root-cause analysis through problem management, and governing changes so they reach production safely.</p><div class="chips"><span>Vendor governance</span><span>SLA / KPI management</span><span>Escalation handling</span><span>Incident · Problem · Change (ITIL)</span><span>Data center operations</span></div><p class="scope">30,000+ servers · 40 data centers · 10+ service lines · 30+ escalations a year</p><div class="more">Read case study →</div></div></div>
   <div tabindex="0" data-cs="dsr" class="job"><div class="when mono">2016 — 2021</div><div class="what"><h3>Mercedes-Benz Research &amp; Development India (MBRDI)</h3><div class="role2">Daimler System Responsible (DSR) · EDC Infra SME</div><p>The infrastructure SME for 20+ projects in the European Data Center. I planned and governed everything applications needed from infrastructure: firewall openings between app, web and database tiers, and complete new test environments (firewalls, load balancers, app, web and database servers, databases and access). I owned the planning, design and governance, and a third-party IT services vendor handled execution. I also handled ITIL incident, problem and change management for these projects: resolving incidents, driving root-cause fixes and governing infrastructure changes into production.</p><div class="chips"><span>Infra architecture</span><span>Firewalls &amp; load balancers</span><span>Environment build</span><span>Governance</span><span>Incident · Problem · Change (ITIL)</span></div><div class="more">Read case study →</div></div></div>
   <div tabindex="0" data-cs="datavail" class="job"><div class="when mono">2014 — 2016</div><div class="what"><h3>DatAvail Infotech</h3><div class="role2">Database Administrator · DB2 (z/OS &amp; LUW)</div><p>Client: Guardian Life Insurance Company of America (Fortune 300). Supported production, QA and development estates of about 50 AIX servers and 300 databases. Handled installs and fix packs, backup and recovery, access security, and SLA tracking and reporting to senior management, and ran the daily client status calls.</p><div class="chips"><span>DB2 z/OS &amp; LUW</span><span>AIX</span><span>ServiceNow</span><span>TSM</span></div><div class="more">Read case study →</div></div></div>
@@ -185,6 +187,7 @@ body.matrix #fx{opacity:1!important;z-index:90;pointer-events:none;-webkit-mask:
   <h3 class="subh">Education</h3>
   <p class="cedu">B.E. Electrical Engineering · C.V. Raman College of Engineering, Bhubaneswar (2006)</p>
  </div>
+ </div> <div class="crack" id="crack" aria-hidden="true"></div></div>
 </section>
 
 </div>
@@ -423,6 +426,7 @@ document.querySelectorAll('.keys button').forEach(b=>b.onclick=()=>run(b.textCon
 if('IntersectionObserver'in window){const co=new IntersectionObserver(e=>{if(e[0].isIntersecting){co.disconnect();run('whoami')}},{threshold:.3});co.observe(document.getElementById('con'))}
 
 const hs=document.getElementById('hallsec');new IntersectionObserver((e,ob)=>{if(!e.some(x=>x.isIntersecting))return;ob.disconnect();import('./hall.js?v=1').catch(()=>hs.style.display='none')},{rootMargin:'700px'}).observe(hs);
+const cr=document.getElementById('crack');new IntersectionObserver((e,ob)=>{if(!e.some(x=>x.isIntersecting))return;ob.disconnect();import('./rack.js?v=2').catch(()=>cr.parentNode.classList.add('flat'))},{rootMargin:'500px'}).observe(cr);
 route();
 </script>
 </body></html>
