@@ -13,8 +13,8 @@ a{color:var(--c1)}h1,h2,h3,h4,p{overflow-wrap:break-word}
 #fx{position:fixed;inset:0;z-index:-1;opacity:.75;mix-blend-mode:screen;transition:opacity .8s;-webkit-mask:linear-gradient(90deg,rgba(0,0,0,.4) 35%,#000 75%);mask:linear-gradient(90deg,rgba(0,0,0,.4) 35%,#000 75%)}body.deep #fx,body.nohero #fx{opacity:0}
 .progress{position:fixed;top:0;left:0;height:2px;z-index:60;background:var(--c1);width:0}
 nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px max(24px,calc((100% - 1112px)/2));background:var(--bg);border-bottom:1px solid var(--line)}
-nav .logo{font-weight:600;font-size:1.05rem}
-nav .tabs{display:flex;gap:28px}nav .tabs a{color:var(--mute);text-decoration:none;font-size:.95rem;padding:4px 0;border-bottom:2px solid transparent}nav .tabs a:hover{color:var(--ink)}nav .tabs a.on{color:var(--ink);border-color:var(--c1)}
+nav .logo{color:var(--ink);text-decoration:none;font-weight:600;font-size:1.05rem}
+nav .logo:hover{color:var(--c1)}nav .tabs{display:flex;gap:28px}nav .tabs a{color:var(--mute);text-decoration:none;font-size:.95rem;padding:4px 0;border-bottom:2px solid transparent}nav .tabs a:hover{color:var(--ink)}nav .tabs a.on{color:var(--ink);border-color:var(--c1)}
 main{max-width:1160px;margin:auto;padding:0 24px}
 section{padding:72px 0 0}
 .view{display:none}.view.active{display:block}.view:not([data-view=home]){min-height:75vh}
@@ -111,7 +111,7 @@ body.matrix #fx{opacity:1!important;z-index:90;pointer-events:none;-webkit-mask:
 @media(max-width:620px){.hallsec{scroll-margin-top:60px}.hall{height:430px}.rtag{font-size:.82rem;padding:5px 9px}}
 </style></head><body>
 <div class="progress" id="prog"></div><canvas id="fx"></canvas>
-<nav><div class="logo">Amit Saha</div><div class="tabs"><a href="#/home" data-v="home">Home</a><a href="#/professional" data-v="professional">Career</a><a href="#/side-projects" data-v="side-projects">Side projects</a><a href="#/contact" data-v="contact">Contact</a></div></nav>
+<nav><a class="logo" href="#/home" aria-label="Amit Saha, home" onclick="window.scrollTo(0,0)">Amit Saha</a><div class="tabs"><a href="#/home" data-v="home">Home</a><a href="#/professional" data-v="professional">Career</a><a href="#/side-projects" data-v="side-projects">Side projects</a><a href="#/contact" data-v="contact">Contact</a></div></nav>
 <main>
 <div class="view" data-view="home">
 <section class="hero">
