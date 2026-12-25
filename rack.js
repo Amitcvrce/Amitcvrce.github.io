@@ -3,7 +3,7 @@ import * as T from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.modul
 const box=document.getElementById('crack'),jobs=[...document.querySelectorAll('.career .job')],calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 await Promise.all(['600 90px "IBM Plex Sans"','400 50px "IBM Plex Sans"','500 50px "IBM Plex Mono"'].map(f=>document.fonts.load(f))).catch(()=>{});
 // page order: newest first
-const D=[[5,'2021','DC server delivery','Mercedes-Benz R&D'],[5,'2016','EDC infrastructure','Mercedes-Benz R&D'],[2,'2014','DB2 DBA','Guardian Life'],[1,'2013','DemandTec'],[1,'2012','Royal Bank of Scotland'],[3,'2009','Mainframe DB2','Lloyds']];
+const D=[[5,'2021','DC service delivery','Mercedes-Benz R&D'],[5,'2016','EDC infrastructure','Mercedes-Benz R&D'],[2,'2014','DB2 DBA','Guardian Life'],[1,'2013','DemandTec'],[1,'2012','Royal Bank of Scotland'],[3,'2009','Mainframe DB2','Lloyds']];
 const R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=T.ACESFilmicToneMapping;box.append(R.domElement);
 const S=new T.Scene(),C=new T.PerspectiveCamera(26,1,.1,60),G=new T.Group();S.add(G);
 S.add(new T.HemisphereLight('#cfeedd','#0c1f15',1.8));const key=new T.DirectionalLight('#eafff2',2.4);key.position.set(4,6,8);S.add(key);
