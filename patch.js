@@ -44,7 +44,7 @@ function pick(d){sel=d;const ls=linked(d);links.forEach(l=>{l.act=ls.includes(l)
  const ws=d.k=='s'?ls.filter(l=>l.k=='w').map(l=>l.d):d.k=='w'?[d]:[];if(ws.length)b.append(el('small','ppt',d.k=='s'?'Where I used it (click to read)':'Click to read'));ws.forEach(w=>{const q=el('button','',w.t+' →');q.type='button';q.title='Read the case study';q.onclick=()=>openCS(w.cs);b.append(q)});info.append(a,b);
  keys.querySelectorAll('button').forEach((k,i)=>k.setAttribute('aria-pressed',skills[i]==d))}
 skills.forEach(s=>{const b=el('button','',s.t);b.type='button';b.onclick=b.onfocus=()=>sel!=s&&pick(s);keys.append(b)});
-let w=1,h=1;function size(){w=box.clientWidth;h=box.clientHeight;if(!w)return;R.setSize(w,h,false);cam.aspect=w/h;const tn=Math.tan(12*Math.PI/180),D=Math.max((PH+.75)/2/tn+1.3,(5.35*2+PW+.3)/2/tn/cam.aspect+1.3);cam.position.set(0,.35,D);cam.lookAt(0,0,0);cam.updateProjectionMatrix()}
+let w=1,h=1;function size(){w=box.clientWidth;h=box.clientHeight;if(!w)return;R.setSize(w,h,false);cam.aspect=w/h;const tn=Math.tan(12*Math.PI/180),D=Math.max((PH+.75)/2/tn+1.3,(5.35*2+PW+.3)/2/tn/cam.aspect+1.3);cam.position.set(0,.35,D);cam.lookAt(0,0,0);cam.updateProjectionMatrix();cam.updateMatrixWorld();const v=new T.Vector3(5.35,PH/2,.75).project(cam);pp.querySelector(".pph").style.maxWidth=Math.round(v.x*w/2*3)+"px"}
 let vis=false,last=0,tt=0,mx=0,my=0;
 function loop(t){if(!vis)return;requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000);last=t;tt+=dt;const k=calm?1:Math.min(1,dt*7);
  G.rotation.y+=((calm?0:mx*.07)-G.rotation.y)*Math.min(1,dt*4);G.rotation.x+=((calm?0:my*.035)-G.rotation.x)*Math.min(1,dt*4);

@@ -178,10 +178,17 @@ nav{background:rgba(6,13,9,.86);-webkit-backdrop-filter:blur(16px);backdrop-filt
 /* home header: calmer name, even text block, wider page on big screens */
 .bio{text-wrap:pretty}
 @media(min-width:901px){.hero h1{font-size:clamp(3.4rem,5.2vw,4.7rem);line-height:1;letter-spacing:-.035em;margin:0 0 18px -.02em}.headline span{display:block}.headline{font-size:clamp(1.45rem,2.1vw,1.8rem)}.bio{max-width:58ch}.hero{grid-template-columns:minmax(0,1fr) 390px}}
-@media(min-width:1600px){main{max-width:1368px}nav{padding-left:calc((100% - 1320px)/2);padding-right:calc((100% - 1320px)/2)}.hero{grid-template-columns:minmax(0,1fr) 430px}.portrait{max-width:430px}.hero h1{font-size:5.2rem}.headline{font-size:2rem}.bio{font-size:1.18rem}}
+@media(min-width:901px){:root{--gut:clamp(28px,3.4vw,64px)}main{max-width:1840px;padding:0 var(--gut)}nav{padding-left:max(var(--gut),calc((100% - 1840px)/2 + var(--gut)));padding-right:max(var(--gut),calc((100% - 1840px)/2 + var(--gut)))}}
+@media(min-width:1600px){.hero{grid-template-columns:minmax(0,1fr) 450px}.portrait{max-width:450px}.hero h1{font-size:5.2rem}.headline{font-size:2rem}.bio{font-size:1.18rem}}
+@media(min-width:901px){.hall{margin-inline:0}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1400px){.cwrap{grid-template-columns:minmax(0,1fr) minmax(360px,27%);gap:64px}.crack{height:min(calc(100vh - 116px),760px)}.job .what p{max-width:92ch}}
+.pph{margin-inline:auto}@media(min-width:1600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.on3d .pps{height:min(640px,calc(100vh - 330px))}}
+/* terminal style menu */
+nav .tabs a{font-family:var(--mono);font-size:.95rem}nav .tabs i{font-style:normal}nav .tabs a:hover,nav .tabs a.on{color:var(--c1)}
+@media(max-width:620px){nav .tabs{gap:clamp(8px,3.4vw,16px)}nav .tabs a{font-size:clamp(.72rem,3.45vw,.86rem);white-space:nowrap}}
 </style></head><body>
 <div class="progress" id="prog"></div><canvas id="fx"></canvas>
-<nav><a class="logo" href="#/home" aria-label="Amit Saha, home" onclick="window.scrollTo(0,0)">Amit Saha</a><div class="tabs"><a href="#/home" data-v="home">Home</a><a href="#/professional" data-v="professional">Career</a><a href="#/side-projects" data-v="side-projects">Side projects</a><a href="#/contact" data-v="contact">Contact</a></div></nav>
+<nav><a class="logo" href="#/home" aria-label="Amit Saha, home" onclick="window.scrollTo(0,0)">Amit Saha</a><div class="tabs"><a href="#/home" data-v="home" aria-label="Home"><i aria-hidden="true">./</i>home</a><a href="#/professional" data-v="professional" aria-label="Career"><i aria-hidden="true">./</i>career</a><a href="#/side-projects" data-v="side-projects" aria-label="Side projects"><i aria-hidden="true">./</i>side_projects</a><a href="#/contact" data-v="contact" aria-label="Contact"><i aria-hidden="true">./</i>contact</a></div></nav>
 <main>
 <div class="view" data-view="home">
 <section class="hero">
@@ -505,7 +512,7 @@ document.querySelectorAll('.keys button').forEach(b=>b.onclick=()=>run(b.textCon
 if('IntersectionObserver'in window){const co=new IntersectionObserver(e=>{if(e[0].isIntersecting){co.disconnect();run('whoami')}},{threshold:.3});co.observe(document.getElementById('con'))}
 
 const hs=document.getElementById('hallsec');new IntersectionObserver((e,ob)=>{if(!e.some(x=>x.isIntersecting))return;ob.disconnect();import('./hall.js?v=3').catch(()=>hs.style.display='none')},{rootMargin:'700px'}).observe(hs);
-const pq=document.getElementById('pp'),pm=matchMedia('(min-width:1000px)');let pl=false;const po=new IntersectionObserver(e=>{if(pl||!pm.matches||!e.some(x=>x.isIntersecting))return;pl=true;po.disconnect();import('./patch.js?v=2').catch(()=>pq.classList.remove('on3d'))},{rootMargin:'700px'});po.observe(pq);
+const pq=document.getElementById('pp'),pm=matchMedia('(min-width:1000px)');let pl=false;const po=new IntersectionObserver(e=>{if(pl||!pm.matches||!e.some(x=>x.isIntersecting))return;pl=true;po.disconnect();import('./patch.js?v=3').catch(()=>pq.classList.remove('on3d'))},{rootMargin:'700px'});po.observe(pq);
 const cr=document.getElementById('crack');new IntersectionObserver((e,ob)=>{if(!e.some(x=>x.isIntersecting))return;ob.disconnect();import('./rack.js?v=2').catch(()=>cr.parentNode.classList.add('flat'))},{rootMargin:'500px'}).observe(cr);
 route();
 </script>
